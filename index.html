@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI開発の道具など。どれも無料で、インストールなしで使えます。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>proofgauge の無料ツール</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --text:#1b1f24; --muted:#4a525c;
+  --line:#d5dae1; --brand:#1f4e8c; --brand-dark:#173b6b; --soft:#e8f0fa;
+  --accent:#0b6b4f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:17px;line-height:1.75}
+a{color:var(--brand);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px;top:8px}
+header.top{background:var(--brand);color:#fff;padding:36px 20px 32px}
+header.top .wrap{max-width:1040px;margin:0 auto}
+header.top h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px);line-height:1.3}
+header.top p{margin:0;font-size:clamp(16px,2.4vw,19px);max-width:46em}
+header.top .sub{opacity:.92;margin-top:6px;font-size:15px}
+main{max-width:1040px;margin:0 auto;padding:0 16px 40px}
+section{margin-top:36px}
+h2{font-size:clamp(22px,3.6vw,28px);margin:0 0 6px;line-height:1.35;padding-bottom:6px;border-bottom:3px solid var(--brand)}
+h2 .en{font-size:.6em;color:var(--muted);font-weight:normal;margin-left:8px}
+.lead{margin:8px 0 0;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;
+  background:var(--brand);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.steps strong{display:block}
+.note{font-size:15px;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(2,1fr);margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}
+.card.hub{border:2px solid var(--brand);grid-column:1 / -1;background:linear-gradient(0deg,#fff,#f2f7fd)}
+.card h3{margin:0 0 2px;font-size:21px;line-height:1.4}
+.card h3 .repo{font-size:14px;color:var(--muted);font-weight:normal;margin-left:6px}
+.tag{display:inline-block;font-size:13px;font-weight:bold;color:var(--brand-dark);background:var(--soft);border-radius:999px;padding:1px 10px;margin:0 0 8px;align-self:flex-start}
+.card p{margin:6px 0}
+.who{font-size:15px}
+.who b{color:var(--accent)}
+.open{font-size:15px;background:#f3f5f8;border-radius:8px;padding:6px 10px;margin-top:8px}
+.actions{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:bold;border-radius:8px;padding:10px 16px;min-height:44px;line-height:1.4}
+.btn:hover{background:var(--brand-dark)}
+.btn.sub{background:#fff;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
+.btn.sub:hover{background:var(--soft)}
+.ver{font-size:14px;color:var(--muted)}
+.english{border-left:5px solid var(--brand);padding-left:16px}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
+.disclaimer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.disclaimer h2{border:none;padding:0;font-size:20px}
+.disclaimer ul{margin:6px 0 0;padding-left:1.3em}
+.disclaimer li{margin:3px 0}
+.small{font-size:14px;color:var(--muted);margin-top:14px}
+@media (max-width:760px){
+  .steps,.grid{grid-template-columns:1fr}
+  header.top{padding:28px 16px 24px}
+  .card{padding:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="wrap">
+    <h1>proofgauge の無料ツール</h1>
+    <p>毎年の面倒、毎日の面倒を、少しでも減らすための無料の道具です。確定申告の準備や、家族が亡くなったあとの手続きを手伝う「ノート」、当番表づくりや表の整理の道具、AI（人工知能）を使って開発する人向けの道具を置いています。</p>
+    <p class="sub">登録はいりません。多くの道具は、インターネットにつながなくても動きます。</p>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="start" aria-labelledby="start-h">
+  <h2 id="start-h">はじめかた（3ステップ）</h2>
+  <p class="lead">ほとんどの道具は、次の3つで使い始められます。</p>
+  <ol class="steps">
+    <li><strong>ダウンロード</strong>各道具の「ダウンロード」ボタンを押します。開いた配布ページ（GitHub の Releases。完成した道具を置いてある場所です）の下のほうにある「Assets」から、zip ファイルを押して保存します。zip は、ファイルをひとまとめにした箱のようなものです。</li>
+    <li><strong>展開（箱を開ける）</strong>保存した zip を右クリックして「すべて展開」を選びます。（Mac ではダブルクリックします。）</li>
+    <li><strong>開く</strong>出てきたフォルダの中の、道具の名前が付いた <code>.html</code> のファイル（例：申告ノート.html）をダブルクリックします。ブラウザ（Edge・Chrome・Firefox・Safari など、ホームページを見るソフト）で開きます。</li>
+  </ol>
+  <p class="note">配布して間もないファイルでは、Windows の警告（「Windows によって PC が保護されました」）が出ることがあります。そのときは「詳細情報」を押し、出てきた「実行」を押すと開けます。道具ごとのちがいは、それぞれの説明ページ（README＝使い方の説明書）に書いてあります。</p>
+</section>
+
+<section id="tax" aria-labelledby="tax-h">
+  <h2 id="tax-h">税金・くらしのノート</h2>
+  <p class="lead">確定申告などの準備を、手引き（やり方を書いた案内）を見ながら順番に進めるためのノートです。どれも画面の案内に沿って進めます。申告書そのものは作りません。申告書は、国税庁の「確定申告書等作成コーナー」で作ります。マイナンバーと暗証番号は、国の申請の画面にだけ入力してください。</p>
+  <div class="grid">
+
+    <article class="card hub">
+      <span class="tag">まずここから（入口）</span>
+      <h3>申告ノート <span class="repo">shinkoku-note</span></h3>
+      <p>あてはまるものを押すだけで、自分に合うノートが分かる入口です。</p>
+      <p class="who"><b>こんな人に：</b>確定申告の準備をしたいけれど、どのノートを使えばいいか分からない人。</p>
+      <p class="open">開くファイル：<strong>申告ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/shinkoku-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/shinkoku-note">説明ページ</a>
+        <span class="ver">最新版 v0.5.2</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>年金ノート <span class="repo">nenkin-note</span></h3>
+      <p>年金をもらっている人の確定申告を、「申告が要るか確かめる」から「控えをしまう」まで8つの段で準備します。パートなどの収入も入れられます。</p>
+      <p class="who"><b>こんな人に：</b>年金をもらっている（もらい始める）人。親の申告を手伝う家族。</p>
+      <p class="open">開くファイル：<strong>年金ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/nenkin-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/nenkin-note">説明ページ</a>
+        <span class="ver">最新版 v0.1.2</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>副業ノート <span class="repo">fukugyo-note</span></h3>
+      <p>本業の給与と副業の収入・経費から、確定申告が要るかを確かめ、8つの段で準備します。ふるさと納税・住宅ローン控除の1年目・医療費も扱います。</p>
+      <p class="who"><b>こんな人に：</b>会社に勤めながら、副業の収入もある人。</p>
+      <p class="open">開くファイル：<strong>副業ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/fukugyo-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/fukugyo-note">説明ページ</a>
+        <span class="ver">最新版 v0.1.1</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>個人事業ノート <span class="repo">kojin-jigyo-note</span></h3>
+      <p>売上と経費から、確定申告に使う数字を準備します。収支内訳書（売上と経費をまとめる書類）の欄ごとに写すメモも出ます。</p>
+      <p class="who"><b>こんな人に：</b>個人で事業をしている人（白色申告の人）。</p>
+      <p class="open">開くファイル：<strong>個人事業ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/kojin-jigyo-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/kojin-jigyo-note">説明ページ</a>
+        <span class="ver">最新版 v0.1.1</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>医療費ノート <span class="repo">iryouhi-note</span></h3>
+      <p>医療費の領収書の内容を入れて、家族ごとにまとめます。医療費控除（払った医療費の一部が税金の計算から引かれる仕組み）の数字づくりを手伝います。</p>
+      <p class="who"><b>こんな人に：</b>1年に医療費がたくさんかかった人。親の医療費をまとめるのを手伝う家族。</p>
+      <p class="open">開くファイル：<strong>医療費ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/iryouhi-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/iryouhi-note">説明ページ</a>
+        <span class="ver">最新版 v0.1.3</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>年末調整ノート <span class="repo">nenmatsu-note</span></h3>
+      <p>質問に答えると、年末調整（会社が年末にする税金の精算）で勤め先に出す申告書と、そろえる証明書が分かります。確定申告も要る人には、ほかのノートを案内します。</p>
+      <p class="who"><b>こんな人に：</b>会社員で、年末調整の書類をきちんと出したい人。</p>
+      <p class="open">開くファイル：<strong>年末調整ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/nenmatsu-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/nenmatsu-note">説明ページ</a>
+        <span class="ver">最新版 v0.1.3</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>明細ノート <span class="repo">meisai-note</span></h3>
+      <p>銀行やカードの明細を入れると、自動で費目（食費・交通費などの種類）に分けて家計簿にします。個人事業の人は、仕事の帳簿づくりにも使えます。写真を読むための「読み取り係」（Windows 用）は、必要な人だけ別にダウンロードします。</p>
+      <p class="who"><b>こんな人に：</b>家計簿をつけたい人。個人事業で、明細を整理したい人。</p>
+      <p class="open">開くファイル：<strong>明細ノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/meisai-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/meisai-note">説明ページ</a>
+        <span class="ver">最新版 v0.3.0</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>おくやみノート <span class="repo">okuyami-note</span></h3>
+      <p>家族が亡くなったあとの手続きを、期限の近い順に1つずつ案内します。窓口ごとの持ち物や、書類のそろえ方も載っています。確定申告のノートではありません。</p>
+      <p class="who"><b>こんな人に：</b>家族を亡くし、何から手をつければいいか分からない人。その手続きを手伝う家族。</p>
+      <p class="open">開くファイル：<strong>おくやみノート.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/okuyami-note/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/okuyami-note">説明ページ</a>
+        <span class="ver">最新版 v0.1.0</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="life" aria-labelledby="life-h">
+  <h2 id="life-h">くらし・仕事の道具</h2>
+  <div class="grid">
+
+    <article class="card">
+      <h3>とうばん <span class="repo">toban</span></h3>
+      <p>当番表を、公平になるように作ります。家庭ごとの事情（都合の悪い曜日、免除など）を考え、「なぜこの家庭がこの回数なのか」の説明も付けます。名簿はパソコンの外に出ません。</p>
+      <p class="who"><b>こんな人に：</b>PTA・子ども会・スポ少などで、当番表づくりを担当することになった人。</p>
+      <p class="open">はじめかた：上の3ステップと同じです。開くファイル：<strong>toban.html</strong></p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/toban/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/toban">説明ページ</a>
+        <span class="ver">最新版 v0.2.1</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>kami-excel <span class="repo">神エクセルの診断・修正</span></h3>
+      <p>「神エクセル」（セルの結合や、1文字ずつ別のセルに入れた文字などで、機械が読みにくい表）を調べ、安全に直せる所だけを直して、直った度合いを点数で示します。元のファイルは変えません。</p>
+      <p class="who"><b>こんな人に：</b>役所や会社の表を、集計や分析に使える形に直したい人。</p>
+      <p class="open">はじめかた（Windows）：① 配布ページから <strong>kami-excel-v0.2.0-windows-x64.zip</strong> をダウンロード ② 展開 ③ <strong>kami.exe</strong> をダブルクリックすると画面が開きます。Mac などは、説明ページの手順で Python（プログラムを動かすソフト）を使います。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/kami-excel/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/kami-excel">説明ページ</a>
+        <span class="ver">最新版 v0.2.0</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>kinmu-solver <span class="repo">看護・介護の勤務表</span></h3>
+      <p>職員・希望休・ルールから、1か月の勤務表を自動で作ります。手で作った勤務表を検査して、ルール違反を日本語で一覧にすることもできます。</p>
+      <p class="who"><b>こんな人に：</b>病院・介護施設などで、毎月の勤務表づくりを担当している人。</p>
+      <p class="open">はじめかた：配布ページにある zip（Source code）をダウンロードして展開し、説明ページの「Windows での準備」に沿って Python を入れて使います。画面をダブルクリックするだけの道具ではありません。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/kinmu-solver/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/kinmu-solver">説明ページ</a>
+        <span class="ver">最新版 v0.1.0</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="dev" aria-labelledby="dev-h">
+  <h2 id="dev-h">開発者向けの道具</h2>
+  <div class="grid">
+
+    <article class="card">
+      <h3>agent-noentry <span class="repo">AI に秘密のファイルを読ませない</span></h3>
+      <p>AI コーディングツール（Grok Build・Claude Code・Codex など、AI がプログラムを書くのを手伝う道具）に、パスワードや API キー（ネットのサービスを使うための、パスワードのような秘密の文字列）が入ったファイルを読ませないための設定を作ります。英語の画面ですが、日本語の手引書（初心者向け）も入っています。</p>
+      <p class="who"><b>こんな人に：</b>AI を使ってアプリやホームページを作り始めた人。プログラミングが初めての人も。</p>
+      <p class="open">はじめかた：① ダウンロードして展開 ② <strong>agent-noentry.html</strong> をダブルクリック ③ プロジェクトのフォルダを選び（または「デモを試す」を押し）、5つの画面に沿って進めます。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/agent-noentry/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/agent-noentry">説明ページ</a>
+        <span class="ver">最新版 v0.1.0</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>grok-receipts <span class="repo">AI の調べものの出典チェック</span></h3>
+      <p>AI が書いた調査レポートについて、引用した文や数字が、本当に出典のページに書いてあるかを確かめます。決まった決まりで比べるので、同じ入力ならいつも同じ結果になります。</p>
+      <p class="who"><b>こんな人に：</b>AI の調べものの中身を、出典と照らし合わせて確かめたい人。</p>
+      <p class="open">はじめかた：配布ページにある zip（Source code）をダウンロードして展開し、説明ページの手順に沿って Python で使います。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/grok-receipts/releases/latest">ダウンロード（最新版）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/grok-receipts">説明ページ</a>
+        <span class="ver">最新版 v0.2.0</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>xai-docs-watch <span class="repo">xAI の公式資料の変化の記録</span></h3>
+      <p>Grok / xAI の公開されている説明資料（料金・上限など）を毎週確かめ、前の週から変わった所と、ページどうしで数字が食い違っているかもしれない所を記録します。</p>
+      <p class="who"><b>こんな人に：</b>xAI の料金や上限を、予算やプログラムに写して使っている開発者。</p>
+      <p class="open">使い方：ダウンロード用の配布ページはありません。説明ページで毎週の記録を読むか、説明ページの手順で自分で動かせます。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/xai-docs-watch">説明ページを見る</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="english" lang="en" aria-labelledby="en-h">
+  <h2 id="en-h">English <span class="en">developer tool</span></h2>
+  <div class="panel english">
+    <h3>agent-noentry: keep AI coding agents from reading your secrets</h3>
+    <p><strong>What it does:</strong> agent-noentry finds the files in your project that hold passwords and API keys (secret strings, like passwords, that let a program use an online service). It then makes a settings file that tells your AI coding tool, such as Grok Build, Claude Code or Codex, not to read those files. It is one HTML file that runs offline in your browser.</p>
+    <p><strong>Who it is for:</strong> anyone building an app or website with an AI coding tool, including people who are new to programming.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Download the release zip (a zip is a single file that packs other files together) and unzip it.</li>
+      <li>Double-click <code>agent-noentry.html</code>. It opens in your browser. Nothing is installed and nothing is sent anywhere.</li>
+      <li>Pick your project folder (or press “Try the demo”), then follow the five screens.</li>
+    </ol>
+    <p>A beginner guide in Japanese, <code>guide-ja.html</code>, is included in the download.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/agent-noentry/releases/latest">Download (latest release)</a>
+      &nbsp; <a href="https://github.com/proofgauge/agent-noentry">Project page</a>
+    </p>
+    <p class="note">Other developer tools: <a href="https://github.com/proofgauge/grok-receipts">grok-receipts</a> (checks that quotes and numbers in AI research reports really appear in the cited sources) and <a href="https://github.com/proofgauge/xai-docs-watch">xai-docs-watch</a> (a weekly record of changes in the public xAI docs).</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <section class="disclaimer" aria-labelledby="disc-h">
+    <h2 id="disc-h">免責</h2>
+    <ul>
+      <li>ここに載せた道具は、現状のまま提供します。</li>
+      <li>技術や決まりは変わるため、絶対に正しい・絶対に安全ということはありません。</li>
+      <li>道具を使ったことで生じた損害（API キーなどの漏れや、それによる請求・賠償の求めを含みます）について、作った人は責任を負いません。</li>
+      <li>道具がもとにした決まりは、変わることがあります。</li>
+      <li>税金のノートは、令和8年分（2026年12月時点）の決まりにもとづいています。一般的な案内で、個別の税務相談ではありません。必ず国税庁などの最新の情報で確かめてください。</li>
+    </ul>
+  </section>
+  <p class="small">proofgauge ・ <a href="https://github.com/proofgauge">GitHub の proofgauge</a></p>
+</footer>
+</body>
+</html>
