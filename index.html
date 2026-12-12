@@ -55,6 +55,8 @@ h2 .en{font-size:.6em;color:var(--muted);font-weight:normal;margin-left:8px}
 .btn.sub{background:#fff;color:var(--brand);border:2px solid var(--brand);padding:8px 14px}
 .btn.sub:hover{background:var(--soft)}
 .ver{font-size:14px;color:var(--muted)}
+.lang-jump{margin:0 0 10px;font-size:15px}
+.lang-jump a{color:#fff;font-weight:bold}
 .english{border-left:5px solid var(--brand);padding-left:16px}
 footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 .disclaimer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
@@ -73,6 +75,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 <a class="skip" href="#main">本文へ移動</a>
 <header class="top">
   <div class="wrap">
+    <p class="lang-jump"><a href="#english" lang="en" hreflang="en">English ↓ (developer tools)</a></p>
     <h1>proofgauge の無料ツール</h1>
     <p>毎年の面倒、毎日の面倒を、少しでも減らすための無料の道具です。確定申告の準備や、家族が亡くなったあとの手続きを手伝う「ノート」、当番表づくりや表の整理の道具、AI（人工知能）を使って開発する人向けの道具を置いています。</p>
     <p class="sub">登録はいりません。多くの道具は、インターネットにつながなくても動きます。</p>
@@ -295,7 +298,16 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 <section id="english" lang="en" aria-labelledby="en-h">
   <h2 id="en-h">English <span class="en">developer tools</span></h2>
   <div class="panel english">
-    <h3>agent-noentry: keep AI coding agents from reading your secrets</h3>
+    <p><strong>proofgauge</strong> makes free, MIT-licensed tools that you can check for yourself. Each project below says what it checks, what it does not check, and links to the test runs and reports behind its claims. None of them needs an account, an API key or a paid service.</p>
+    <p><strong>Built with Grok Bot:</strong> the code, tests, CI, documentation and verification runs were done with Grok Bot, xAI's AI assistant. A person (the owner) decides what to build and reviews and approves each step before it is published. Each project README has a short “Grok Bot scope” note with the exact split. The tools themselves call no AI API.</p>
+    <p><strong>Our own testing, not outside adoption:</strong> the results below come from our own test runs, including audits of our own proofgauge tools. We do not claim outside users, customers, sponsors or adoption.</p>
+    <p>
+      <a href="https://github.com/proofgauge">GitHub: github.com/proofgauge</a>
+      &nbsp;·&nbsp; <a href="https://x.com/proofgauge">X: @proofgauge</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-agent-noentry">agent-noentry: keep AI coding agents from reading your secrets</h3>
     <p><strong>What it does:</strong> agent-noentry finds the files in your project that hold passwords and API keys (secret strings, like passwords, that let a program use an online service). It then makes a settings file that tells your AI coding tool, such as Grok Build, Claude Code or Codex, not to read those files. It is one HTML file that runs offline in your browser.</p>
     <p><strong>Who it is for:</strong> anyone building an app or website with an AI coding tool, including people who are new to programming.</p>
     <p><strong>Quick start (3 steps):</strong></p>
@@ -305,12 +317,16 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
       <li>Pick your project folder (or press “Try the demo”), then follow the five screens.</li>
     </ol>
     <p>A beginner guide in Japanese, <code>guide-ja.html</code>, is included in the download.</p>
+    <p><strong>Verified results (v0.1.1, our own tests with fake secrets, Linux, 2026-12-11):</strong> with Grok Build 1.0.106, the <em>Strict</em> settings blocked every read we tried of 6 fake secret files, including scripts the agent ran itself; without the settings, Grok read all 6. The codex-cli 0.176.0 profile denied reads of <code>.env</code> files, including from Python. 36 unit tests and 13 browser tests pass in CI on Linux and Windows.</p>
+    <p><strong>Known limits:</strong> for Grok Build on Linux, the <em>Basic</em> level does not stop scripts the agent runs (Python, Node, <code>source</code>). Claude Code was not run. Agent behavior on macOS and Windows was not checked.</p>
     <p>
       <a class="btn" href="https://github.com/proofgauge/agent-noentry/releases/latest">Download (latest release)</a>
       &nbsp; <a href="https://github.com/proofgauge/agent-noentry">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/agent-noentry/blob/main/docs/unverified.md">What was and was not verified</a>
     </p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <h3>offline-proof: check whether an “offline” app really stays offline</h3>
+
+    <h3 id="en-offline-proof">offline-proof: check whether an “offline” app really stays offline</h3>
     <p><strong>What it does:</strong> offline-proof opens a single HTML file, a local folder or a local web app (an app you use in a browser) in a real headless Chromium browser. “Headless” means the browser runs without showing a window, and Chromium is the open-source browser that Google Chrome and Microsoft Edge are built on. It runs the page once normally and once with the network switched off, and records every attempt the page makes to reach anything outside itself. The verdict is PASS, FAIL or INCONCLUSIVE (the check could not finish, and it never counts as a pass). Reports come as HTML, JSON and Markdown files.</p>
     <p><strong>Who it is for:</strong> people who publish or review apps that promise “works offline”, “no network” or “your data never leaves this computer”.</p>
     <p><strong>Two ways to use it:</strong> beginners can use the guided mode (<code>npm start</code>), which asks three questions and explains the result in plain words. Developers can use the command line (Pro CLI) and GitHub Actions for automatic checks (CI).</p>
@@ -320,12 +336,37 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
       <li>On the project page, press the green “Code” button, choose “Download ZIP”, and unzip it. You do not need Git.</li>
       <li>Open a terminal (a window where you type commands) in that folder, run <code>npm install</code>, then <code>npm start</code>, and answer the three questions.</li>
     </ol>
+    <p><strong>Verified results (our own tools, 2026-12-12):</strong> we audited 11 of our own published HTML files (10 proofgauge tools plus one guide page) with operation scenarios: all 11 PASS. One extra save-to-file run on 申告ノート was INCONCLUSIVE and is reported as not verified. In a control run, all 27 faults planted into 9 of the tools were caught. 42 tests pass in CI on Ubuntu, Windows and macOS.</p>
+    <p><strong>Known limits:</strong> Chromium only. Buttons and code paths not covered by a scenario are not seen. Inline scripts refused by a page's own security policy (CSP) are noted, not failed. Not published to npm yet.</p>
     <p>Free and MIT licensed.</p>
     <p>
       <a class="btn" href="https://github.com/proofgauge/offline-proof">Project page</a>
       &nbsp; <a href="https://github.com/proofgauge/offline-proof/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
+      &nbsp; <a href="https://github.com/proofgauge/offline-proof/tree/main/reports">Audit reports</a>
     </p>
-    <p class="note">Other developer tools: <a href="https://github.com/proofgauge/grok-receipts">grok-receipts</a> (checks that quotes and numbers in AI research reports really appear in the cited sources) and <a href="https://github.com/proofgauge/xai-docs-watch">xai-docs-watch</a> (a weekly record of changes in the public xAI docs).</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-grok-receipts">grok-receipts: receipts for AI research reports</h3>
+    <p><strong>What it does:</strong> for each claim in a research report, grok-receipts checks whether the quoted text and the numbers really appear in the saved source page. It uses fixed rules, so the same inputs always give the same result. It needs Python 3.9 or newer and nothing else.</p>
+    <p><strong>Who it is for:</strong> anyone who wants to check an AI-written report against its sources before relying on it.</p>
+    <p><strong>Verified results (v0.2.0):</strong> on a sample report about Grok's own docs with 2 planted errors, the demo ledger shows 7 OK, 2 MISMATCH (both planted errors caught), 1 CHECK BY HAND and 1 NOT FOUND. Tests and a self-test of its GitHub Action pass in CI.</p>
+    <p><strong>Known limits:</strong> it does not judge whether a source is right, it does not understand paraphrases (they go to a person as CHECK BY HAND), and numbers written as words are not matched.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/grok-receipts">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/grok-receipts/blob/main/examples/grok-docs/receipts/ledger.md">Demo ledger</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-xai-docs-watch">xai-docs-watch: a weekly record of the public xAI docs</h3>
+    <p><strong>What it does:</strong> every Monday it fetches a fixed list of public Grok / xAI documentation pages, pulls out numbers and limits (prices, context windows, rate limits, dates), and records what changed since last week and where two pages may state different numbers for the same model. Possible differences are flagged for a person to check; the tool never says which page is right.</p>
+    <p><strong>Who it is for:</strong> developers who copy prices and limits from the docs into budgets and code.</p>
+    <p><strong>Verified results:</strong> the baseline snapshot of 2026-12-07 reached 39 of 39 pages and extracted 1,129 facts, with 0 possible inconsistencies among 63 comparable model attributes. Its tests pass in CI.</p>
+    <p><strong>Known limits:</strong> only the baseline exists so far; the first scheduled weekly run is on Monday 2026-12-14 (00:00 UTC). It reads numbers, not meaning, and compares only a few listed attributes. Not affiliated with xAI.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/xai-docs-watch">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/xai-docs-watch/blob/main/reports/2026-12-07.md">Baseline report</a>
+    </p>
+    <p class="note">The disclaimer below (免責 / Disclaimer) applies to every tool on this page.</p>
   </div>
 </section>
 
@@ -333,16 +374,17 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 
 <footer>
   <section class="disclaimer" aria-labelledby="disc-h">
-    <h2 id="disc-h">免責</h2>
+    <h2 id="disc-h">免責 <span class="en" lang="en">Disclaimer</span></h2>
     <ul>
       <li>ここに載せた道具は、現状のまま提供します。</li>
       <li>技術や決まりは変わるため、絶対に正しい・絶対に安全ということはありません。</li>
       <li>道具を使ったことで生じた損害（API キーなどの漏れや、それによる請求・賠償の求めを含みます）について、作った人は責任を負いません。</li>
       <li>道具がもとにした決まりは、変わることがあります。</li>
       <li>税金のノートは、令和8年分（2026年12月時点）の決まりにもとづいています。一般的な案内で、個別の税務相談ではありません。必ず国税庁などの最新の情報で確かめてください。</li>
+      <li lang="en">English: all tools are provided “as is” under the MIT License, without warranty. Nothing is absolute: technology, APIs and the rules the tools are based on can change. The authors accept no liability for any damage or claims, including leaked API keys or other secrets. proofgauge is not affiliated with or endorsed by xAI.</li>
     </ul>
   </section>
-  <p class="small">proofgauge ・ <a href="https://github.com/proofgauge">GitHub の proofgauge</a></p>
+  <p class="small">proofgauge ・ <a href="https://github.com/proofgauge">GitHub の proofgauge</a> ・ <a href="https://x.com/proofgauge">X の @proofgauge</a></p>
 </footer>
 </body>
 </html>
