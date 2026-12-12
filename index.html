@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具（done-gauge・trust-gate・paste-safe など）。どれも無料です。">
+<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具9本（pool-gauge・ext-gauge・done-gauge・trust-gate・paste-safe など）。どれも無料です。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>proofgauge の無料ツール</title>
@@ -74,6 +74,8 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 .qtable th,.qtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .qtable th{background:var(--soft)}
 .qtable code{font-size:13px;word-break:break-all}
+.qtable th[scope=row]{white-space:nowrap}
+.qtable .badge-new{margin-left:4px}
 @media (max-width:760px){
   .steps,.grid{grid-template-columns:1fr}
   header.top{padding:28px 16px 24px}
@@ -99,7 +101,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <li><a href="#start">はじめかた</a></li>
     <li><a href="#tax">税金・くらしのノート</a></li>
     <li><a href="#life">くらし・仕事の道具</a></li>
-    <li><a href="#dev">開発者向けの道具 <span class="badge-new">新着3本</span></a></li>
+    <li><a href="#dev">開発者向けの道具 <span class="badge-new">新着2本・更新2本</span></a></li>
     <li><a href="#english" lang="en" hreflang="en">English</a></li>
   </ul>
 </nav>
@@ -265,8 +267,56 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 
 <section id="dev" aria-labelledby="dev-h">
   <h2 id="dev-h">開発者向けの道具</h2>
-  <p class="lead">AI を使って開発する人向けです。上の3本（done-gauge・trust-gate・paste-safe）は、AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」に、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。</p>
+  <p class="lead">AI を使って開発する人向けの道具が9本あります。AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」「トークン（AI が文章を数える単位）が急に増えたのはなぜか」「入れている拡張機能は大丈夫か」などに、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。プログラミングが初めての人でも、下の表から困りごとで選べます。</p>
+  <h3 id="ja-quick" style="margin:22px 0 0;font-size:19px">困りごとで選ぶ（9本）</h3>
+  <div class="tablewrap">
+  <table class="qtable">
+    <thead><tr><th scope="col">こんなとき</th><th scope="col">使う道具</th><th scope="col">まず試す</th></tr></thead>
+    <tbody>
+      <tr><td>Grok Build のトークンが急に増えた。どこで使われたのか知りたい</td><th scope="row"><a href="#ja-pool-gauge">pool-gauge</a> <span class="badge-new">新着</span></th><td><code>npm start</code> →「デモ」を選ぶ</td></tr>
+      <tr><td>入れている拡張機能が何をできるのか、前回から変わっていないか知りたい</td><th scope="row"><a href="#ja-ext-gauge">ext-gauge</a> <span class="badge-new">新着</span></th><td><strong>ext-gauge.html</strong> を開いて「▶ サンプルを試す」（インストール不要）</td></tr>
+      <tr><td>AI が「テストは通りました」と言った。本当に動かしたのか知りたい</td><th scope="row"><a href="#ja-done-gauge">done-gauge</a></th><td><code>npm start</code> →「デモ」（約5秒）</td></tr>
+      <tr><td>ダウンロードしたプロジェクトを AI で開いても大丈夫か知りたい</td><th scope="row"><a href="#ja-trust-gate">trust-gate</a> <span class="badge-new">v0.2.0 更新</span></th><td><code>npm start</code> →「デモ」</td></tr>
+      <tr><td>キーや個人情報が入ったログを AI に相談したい</td><th scope="row"><a href="#ja-paste-safe">paste-safe</a></th><td><strong>index.html</strong> を開いて「サンプルを試す」（約10秒）</td></tr>
+      <tr><td>AI に秘密のファイルを読ませたくない</td><th scope="row">agent-noentry</th><td><strong>agent-noentry.html</strong> を開いて「デモを試す」</td></tr>
+      <tr><td>「オフラインで動く」「アップロードしない」は本当か確かめたい</td><th scope="row"><a href="#ja-offline-proof">offline-proof</a> <span class="badge-new">v0.2.0 更新</span></th><td><code>npm start</code>（Web サイトなら最初に <code>demo</code> と入力）</td></tr>
+      <tr><td>AI の調べものの引用が、本当に出典に書いてあるか確かめたい</td><th scope="row">grok-receipts</th><td>デモの台帳を読む、または Python で動かす</td></tr>
+      <tr><td>xAI の資料の料金や上限が変わっていないか知りたい</td><th scope="row">xai-docs-watch</th><td>毎週の記録を読む（インストール不要）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">「<code>npm start</code>」と書いてある道具は、Node.js（こうした道具を動かす無料のソフト）を入れて使います。HTML のファイルを開く道具は、ダブルクリックするだけで動きます。</p>
   <div class="grid">
+
+    <article class="card" id="ja-pool-gauge">
+      <span class="tag">新着（2026-12-13 公開）</span>
+      <h3>pool-gauge <span class="repo">Grok Build のトークンはどこに消えた？</span></h3>
+      <p>Grok Build（ターミナルで動く xAI の AI コーディングツール）が、思ったよりずっと多くトークンを使ったとき、Grok Build があなたのパソコンに残すセッションログ（作業の記録ファイル）を読み、どこでトークンが増えたかをターン（1回の指示と、それに対する作業）ごとに示します。毎回送られる固定部分、何度も送り直される過去の会話、休憩のあとのキャッシュ切れ（前回の入力を再利用して安くする仕組みが効かなくなったこと）、同じファイルの読み直し、同じコマンドの繰り返し、スクリーンショット、いつもより多く使った日などが分かります。さらに「どのターンで新しいセッションにしていれば、いちばん節約できたか」を、計算式つきで見積もります。オフラインで動き、API キーも有料サービスも要りません。</p>
+      <p class="who"><b>こんな人に：</b>Grok Build を使っていて、使用量が急に増えた理由を知りたい人。プログラミングの知識はいりません。</p>
+      <p class="open">はじめかた（初心者向けの案内モード。日本語・英語を選べます）：① Node.js（20以上）を入れる ② 説明ページの緑の「Code」→「Download ZIP」で保存して展開 ③ そのフォルダでターミナル（文字で命令を打つ画面）を開き、<code>npm install</code> のあと <code>npm start</code>。まず「デモ」を選ぶと、数秒で作り物のサンプルの結果が見られます（<code>npm run demo</code> でも同じです）。開発者向けには、コマンド1行で動かす使い方、HTML/JSON/Markdown のレポート、最新のセッションを作業の前に確かめる <code>--now</code> もあります。</p>
+      <p class="open"><b>確かめたこと：</b>テスト55件が Windows・Mac・Linux の CI で合格。開発マシンにあった実際の Grok Build のセッション93件をエラーなく読め、ログの文章がレポートに出ないことも確かめました。HTML レポートは offline-proof のチェックに合格しています。<b>見えないもの・できないこと：</b>Grok Bot / Ultra の設定画面にある「週間プールの％」はパソコンに保存されていないため、表示しません。ドル表示はログから出した「API 換算」の数字で、請求額ではありません。93件はすべて1ターンのセッションだったので、複数ターンにかかわる部分（ターンごとの増え方や、作り直し時点の見積もり）は、作り物のセッションでのみ確かめています。使ったのは今のところ作者側だけです。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/pool-gauge/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/pool-gauge/blob/main/README.ja.md">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/pool-gauge/blob/main/docs/beginner-ja.md">初心者ガイド</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
+
+    <article class="card" id="ja-ext-gauge">
+      <span class="tag">新着（2026-12-13 公開）</span>
+      <h3>ext-gauge <span class="repo">拡張機能が何をできるか、前回から変わったかを表示</span></h3>
+      <p>拡張機能（VS Code・Cursor・Windsurf などのエディタ、Chrome・Edge・Brave・Firefox のブラウザに追加する機能や、Grok Build のプラグイン）は、あなたが信頼しているアプリの中で動きます。ext-gauge は、パソコンに入っている拡張機能の設定ファイル（マニフェスト）を読み、それぞれが何をできるのかを分かりやすい言葉で表示します。前回の記録（スナップショット）があれば、そこから何が変わったかも表示します。結果は「既知の悪性」「前回からの要確認の変化」「強い権限（参考情報。広告ブロッカーなどでは普通のことです）」「通常」の4つに分かれます。ファイルを読むだけで、通信はしません。パスワード・Cookie・ログイン情報などの秘密のファイルは開きません。</p>
+      <p class="who"><b>こんな人に：</b>エディタやブラウザに拡張機能を入れていて、何ができるのか、気づかないうちに変わっていないかを確かめたい人。</p>
+      <p class="open">はじめかた（インストール不要）：① 説明ページの緑の「Code」→「Download ZIP」で保存 ② 展開 ③ <strong>ext-gauge.html</strong>（HTML 1つ、約190KB）をダブルクリック。まず「▶ サンプルを試す」を押すと、架空のデータで全部の種類の結果が見られます。まとめて調べたい人や開発者向けには、Node.js で動かすコマンド版（<code>npm start</code> で質問に答える案内モード、<code>npm run demo</code>）もあります。ほかの部品は使わないので、<code>npm install</code> はいりません。</p>
+      <p class="open"><b>確かめたこと：</b>単体テスト44件が Windows・Mac・Linux の CI で合格。実際のブラウザでの操作テストは25件すべて合格。公開されている実際の拡張機能26件では「既知の悪性」「要確認の変化」は0件、人気のエディタ拡張機能の実際の更新63回分では、要確認になったのは1回（別の拡張機能を一緒に入れるようになった更新）でした。偽の秘密ファイルを置いたテストで、それらが一度も開かれないことを確かめています。<strong>ext-gauge.html</strong> を offline-proof で14手順操作しても、外への通信は0件（PASS）でした。<b>できないこと：</b>拡張機能が安全であることの証明ではなく、ウイルス対策ソフトの代わりにもなりません。ストア上で別の持ち主に売られたことは、パソコンの中からは分かりません。「既知の悪性」の一覧は、日付付きで手作業で作った2件です。Windows・Mac の実際のパソコンでの確認はまだです。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/ext-gauge/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/ext-gauge/blob/main/README.ja.md">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/ext-gauge/blob/main/docs/beginner-ja.md">初心者ガイド</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
 
     <article class="card" id="ja-done-gauge">
       <span class="tag">新着（2026-12-12 公開）</span>
@@ -284,17 +334,18 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     </article>
 
     <article class="card" id="ja-trust-gate">
-      <span class="tag">新着（2026-12-12 公開）</span>
+      <span class="tag">更新（v0.2.0・2026-12-13）</span>
       <h3>trust-gate <span class="repo">AI で開く前にフォルダを検査</span></h3>
       <p>ダウンロードしたプロジェクトを AI コーディングツール（Grok Build・Claude Code・Cursor・Codex）で開いて「信頼する」を押すと、そのプロジェクトの設定ファイルが、パソコン上でコマンドを動かしたり、外のサーバーにつないだり、「実行してよいですか？」の確認を無くしたり、見えない文字で AI への指示を隠したりできてしまうことがあります。trust-gate は、それらの設定を<strong>開く前に読んで</strong>、何がどこにあったかと、何を確かめるとよいかを日本語でお知らせします。ファイルを読むだけで、何も実行せず、通信もしません。結果は PASS・WARN・FAIL・INCONCLUSIVE（調べきれなかった。合格ではありません）です。</p>
-      <p class="who"><b>こんな人に：</b>GitHub などから他人のプロジェクトをダウンロードして、AI で開こうとしている人。</p>
+      <p><b>v0.2.0 で増えたこと：</b>AI に「はい、次から聞かない（常に許可）」と答えると、そのコマンドが設定に保存されます。コマンドにキーやパスワードを書いていたら、それも一緒に保存されます。v0.2.0 は、そうして保存されたキーを探します（キーそのものは表示せず、伏せ字にします）。<code>--git-history</code> を付けると、過去の保存（コミット）の履歴も読み取り専用で調べ、一度保存されてあとで消されたキーを探します。<code>--audit-home</code> では、自分のパソコンに保存された許可の中のキーも調べます。表示するものは、すべて最後にもう一度伏せ字にします。</p>
+      <p class="who"><b>こんな人に：</b>GitHub などから他人のプロジェクトをダウンロードして、AI で開こうとしている人。自分が「常に許可」したコマンドに、キーが残っていないか確かめたい人。</p>
       <p class="open">はじめかた（初心者向けの案内モード）：① Node.js（20以上）を入れる ② 説明ページの「Code」→「Download ZIP」で保存して展開 ③ ターミナルで <code>npm install</code> のあと <code>npm start</code>。「デモ」で危険な見本と安全な見本を試し（一瞬で終わります）、次に調べたいフォルダを画面へドラッグします。開発者向けには <code>npx --yes github:proofgauge/trust-gate .</code> の1行と、CI 用の終了コード、HTML/JSON/Markdown のレポートもあります。</p>
-      <p class="open"><b>確かめたこと：</b>テスト99件が Windows・Mac・Linux の CI で合格。確認する場所や形式は、各ツールの公式資料やソースコード（2026-12-12 時点）から取りました。proofgauge の自分たちの公開リポジトリ15本を調べて、15本とも PASS（誤検知なし）。ただし、どれも AI の設定ファイルを持っていないので、主に README の長い文章で誤検知が出ないことの確認です。レポートの HTML も offline-proof で調べ、外への通信0件でした。<b>できないこと：</b>実行はしないので、動かして初めて分かる危険は見えません。アプリ本体のコードや、言い換えた指示の文は見つけられません。第三者による監査や、外部の利用実績はありません。</p>
+      <p class="open"><b>確かめたこと：</b>テスト153件（0.1.0 の99件＋新しい54件）が Linux の Node.js 20 と 24 で合格し、CI も Windows・Mac・Linux で合格。v0.2.0 の HTML レポート4種類を offline-proof で調べ、どれも外への通信0件でした。0.1.0 のときにも、次のことを確かめています。確認する場所や形式は、各ツールの公式資料やソースコード（2026-12-12 時点）から取りました。proofgauge の自分たちの公開リポジトリ15本を調べて、15本とも PASS（誤検知なし）。ただし、どれも AI の設定ファイルを持っていないので、主に README の長い文章で誤検知が出ないことの確認です。レポートの HTML も offline-proof で調べ、外への通信0件でした。<b>できないこと：</b>実行はしないので、動かして初めて分かる危険は見えません。アプリ本体のコードや、言い換えた指示の文は見つけられません。第三者による監査や、外部の利用実績はありません。</p>
       <div class="actions">
         <a class="btn" href="https://github.com/proofgauge/trust-gate/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
         <a class="btn sub" href="https://github.com/proofgauge/trust-gate/blob/main/README.ja.md">日本語の説明</a>
         <a class="btn sub" href="https://github.com/proofgauge/trust-gate/blob/main/docs/beginner-ja.md">初心者ガイド</a>
-        <span class="ver">v0.1.0</span>
+        <span class="ver">v0.2.0</span>
       </div>
     </article>
 
@@ -324,14 +375,18 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" id="ja-offline-proof">
+      <span class="tag">更新（v0.2.0・2026-12-13）</span>
       <h3>offline-proof <span class="repo">「オフラインで動く」を確かめる</span></h3>
       <p>「オフラインで動く」「通信しない」とうたう HTML の道具や、自分のパソコンで動かす Web アプリ（ブラウザで使うアプリ）を、本物のブラウザ（Chromium。Google Chrome や Microsoft Edge のもとになるブラウザ）で開いて確かめます。ふつうの状態と、ネットワークを切った状態の2回動かして、ページが外へ通信しようとしなかったかを記録します。結果は PASS（外への通信は見つからなかった）・FAIL（外へ通信しようとした、など）・INCONCLUSIVE（最後まで調べられなかった。合格ではありません）のどれかで、HTML・JSON・Markdown の3種類のレポート（結果をまとめた文書）になります。ライセンス（利用条件）は MIT です。</p>
-      <p class="who"><b>こんな人に：</b>「オフラインで動く」「入力した内容がパソコンの外に出ない」と説明するアプリを公開する人、または受け取った側で確かめたい人。</p>
+      <p><b>v0.2.0 で増えたこと：</b>公開中の Web サイトも調べられます（<code>--url</code>）。「ブラウザの中だけで動き、アップロードしない」とうたうサイトに、目印入りの作り物のテスト文（カナリア）を入れて、ページがそれを送ろうとしないかを見ます。目印が base64 や圧縮、ハッシュ（指紋のような値）に変えられていても探します。初期設定（<code>--forward hold</code>）では、入力のあとにデータを運びそうな通信をブラウザの中で止めるので、実際には何も送られません。ログインやロボット確認があるページは、<code>--assist</code> で画面に出たブラウザを自分で操作して調べます。最初は <code>node dist/cli.js --demo --lang ja</code> で、内蔵の練習用サイト16本を使って、インターネットなしで試せます。調べるのは、自分のサイトか、許可を得たサイトだけにしてください。</p>
+      <p class="who"><b>こんな人に：</b>「オフラインで動く」「入力した内容がパソコンの外に出ない」と説明するアプリを公開する人、または受け取った側で確かめたい人。Web の変換ツールなどに本物のデータを入れる前に、送られないか確かめたい人。</p>
       <p class="open">はじめかた（初心者向けの案内モード）：① Node.js（このような道具をパソコンで動かす無料のソフト。20以上）を入れる ② 説明ページの緑の「Code」ボタン →「Download ZIP」でダウンロードして展開 ③ そのフォルダでターミナル（文字で命令を打つ画面）を開き、<code>npm install</code> のあと <code>npm start</code> を実行して、3つの質問に答えます。開発者向けには、コマンド1行で動かす使い方と、GitHub Actions（GitHub で自動チェックを走らせる仕組み）での使い方もあります。くわしくは <a href="https://github.com/proofgauge/offline-proof/blob/main/docs/beginner-ja.md">初心者ガイド</a> へ。</p>
       <div class="actions">
         <a class="btn" href="https://github.com/proofgauge/offline-proof">ダウンロード（説明ページ）</a>
         <a class="btn sub" href="https://github.com/proofgauge/offline-proof/blob/main/README.ja.md">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/offline-proof/blob/main/docs/live-site-ja.md">Web サイトを調べるガイド</a>
+        <span class="ver">v0.2.0</span>
       </div>
     </article>
 
@@ -373,23 +428,65 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
 
 
-    <h3 id="en-quick">At a glance: 7 tools, pick by problem</h3>
+    <h3 id="en-quick">At a glance: 9 tools, pick by problem</h3>
     <div class="tablewrap">
     <table class="qtable">
       <thead><tr><th scope="col">Tool</th><th scope="col">The problem it answers</th><th scope="col">Try it</th></tr></thead>
       <tbody>
+        <tr><th scope="row"><a href="#en-pool-gauge">pool-gauge</a> <span class="badge-new">New</span></th><td>“Where did my Grok Build tokens go?”</td><td>Guided demo: <code>npm start</code>, choose the demo (<code>npm run demo</code>)</td></tr>
+        <tr><th scope="row"><a href="#en-ext-gauge">ext-gauge</a> <span class="badge-new">New</span></th><td>“What can my installed editor and browser extensions do, and did any of them change since last time?”</td><td>Open <code>ext-gauge.html</code>, press “▶ Try sample” (nothing to install)</td></tr>
         <tr><th scope="row"><a href="#en-done-gauge">done-gauge</a></th><td>“My AI agent said the tests pass. Did it really run them?”</td><td>Guided demo in about 5 seconds (<code>npm run demo</code>)</td></tr>
-        <tr><th scope="row"><a href="#en-trust-gate">trust-gate</a></th><td>“Is it safe to open this downloaded project with an AI agent?”</td><td>Demo, then <code>npx --yes github:proofgauge/trust-gate .</code></td></tr>
+        <tr><th scope="row"><a href="#en-trust-gate">trust-gate</a> <span class="badge-new">v0.2.0</span></th><td>“Is it safe to open this downloaded project with an AI agent? Did an ‘always allow’ rule save one of my keys?”</td><td>Demo, then <code>npx --yes github:proofgauge/trust-gate .</code></td></tr>
         <tr><th scope="row"><a href="#en-paste-safe">paste-safe</a></th><td>“I want AI help with this log, but it contains keys and personal data.”</td><td>Open one 56 KB HTML file, press “Try sample” (about 10 seconds)</td></tr>
         <tr><th scope="row"><a href="#en-agent-noentry">agent-noentry</a></th><td>“Keep my AI coding tool away from my <code>.env</code> and key files.”</td><td>Open one HTML file, press “Try the demo”</td></tr>
-        <tr><th scope="row"><a href="#en-offline-proof">offline-proof</a></th><td>“This tool says it works offline. Does it really?”</td><td>Guided mode: <code>npm start</code></td></tr>
+        <tr><th scope="row"><a href="#en-offline-proof">offline-proof</a> <span class="badge-new">v0.2.0</span></th><td>“This tool says it works offline, or that a website uploads nothing. Does it really?”</td><td>Guided mode: <code>npm start</code></td></tr>
         <tr><th scope="row"><a href="#en-grok-receipts">grok-receipts</a></th><td>“Do the quotes in this AI research report really appear in the sources?”</td><td>Read the demo ledger, or run it with Python</td></tr>
         <tr><th scope="row"><a href="#en-xai-docs-watch">xai-docs-watch</a></th><td>“Did the xAI docs change the prices or limits I rely on?”</td><td>Read the weekly report; nothing to install</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note">All seven are free, MIT licensed and need no account or API key. The first three were published on 2026-12-12 and have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
+    <p class="note">All nine are free, MIT licensed and need no account or API key. done-gauge, trust-gate and paste-safe were published on 2026-12-12; pool-gauge and ext-gauge were published on 2026-12-13, and trust-gate and offline-proof were updated to v0.2.0 the same day. All of them have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h3 id="en-pool-gauge">pool-gauge: where did your Grok Build tokens go? <span class="badge-new">New</span></h3>
+    <p><strong>What it does:</strong> when Grok Build (xAI's AI coding agent that runs in a terminal) uses far more tokens (the units AI usage is counted in) than you expected, pool-gauge reads the session logs Grok Build leaves on your computer and shows, turn by turn, where the tokens went: the fixed part sent with every call, earlier conversation sent again and again, cache drops after a break (the cache reuses earlier input at a lower cost), files read again without changes, the same command retried, screenshots, and days with unusually high use. It also estimates <em>at which turn starting a fresh session would have saved the most</em>, with the formula shown. It runs offline and needs no API key.</p>
+    <p><strong>Who it is for:</strong> anyone using Grok Build who wants to know why usage jumped. No programming or Git needed.</p>
+    <p><strong>Two ways to use it:</strong> beginners use the guided mode (<code>npm start</code>, English or Japanese: try the demo, look at all sessions, or check the newest session right now); developers use <code>node dist/cli.js [folder] --html --json</code>, exit codes and <code>--now</code>, a pre-flight check of the newest session.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Install Node.js 20 or newer.</li>
+      <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it.</li>
+      <li>In a terminal in that folder run <code>npm install</code>, then <code>npm start</code>. Choose the demo first: in a few seconds you see a sample result made from made-up data (<code>npm run demo</code> does the same).</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-13):</strong> 55 tests pass in CI on Ubuntu, Windows and macOS. We ran it on the 93 real Grok Build sessions on our development machine: all were read without errors, the price rates worked out from them matched every turn exactly, and no text from the logs appeared in any report. Its HTML report passed an offline-proof check.</p>
+    <p><strong>Known limits:</strong> it cannot show the weekly pool percentage in Grok Bot / Ultra settings (Settings → Usage), because that number is not stored on your computer, and it does not convert tokens into a share of the pool. Dollar figures are an API-equivalent worked out from your own logs, not a bill. All 93 real sessions were single-turn, so the multi-turn parts (growth across turns, cache drops between turns, the restart estimate) have been checked on realistic synthetic sessions only. Only we have used it so far.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/pool-gauge">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/pool-gauge/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
+      &nbsp; <a href="https://github.com/proofgauge/pool-gauge/blob/main/docs/method.md">How the numbers are worked out</a>
+      &nbsp; <a href="https://github.com/proofgauge/pool-gauge/actions">CI runs</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-ext-gauge">ext-gauge: what can your extensions do, and did any change? <span class="badge-new">New</span></h3>
+    <p><strong>What it does:</strong> extensions (add-ons for editors such as VS Code, Cursor and Windsurf, for the Chrome, Edge, Brave and Firefox browsers, and Grok Build plugins) run inside apps you trust. ext-gauge reads the settings files (manifests) of the extensions installed on your computer and says, in plain words, what each one can do. If you saved a snapshot (a record of what was installed) earlier, it also shows what changed since then. Each extension falls into one of four groups: Known malicious (matches a published attack), Notable change since the snapshot (for example the same version but different files, a changed publisher account, or a new ability to read every website), Broad permissions (informational: common for ad blockers and password managers, and never a warning by itself) and Normal. It only reads files and never goes online. It never opens secret files such as passwords, cookies, login data or browser history.</p>
+    <p><strong>Who it is for:</strong> anyone with editor or browser extensions who wants to know what they can do and whether something changed without them noticing.</p>
+    <p><strong>Two ways to use it:</strong> the single HTML file <code>ext-gauge.html</code> (about 190 KB) opens in your browser with nothing to install; the command line (<code>npm start</code> guided mode, <code>npm run demo</code>) checks your usual locations at once. Both share the same core, and a test checks that they produce byte-identical reports. The command line uses no other packages, so <code>npm install</code> is not needed.</p>
+    <p><strong>Quick start (3 steps, nothing to install):</strong></p>
+    <ol>
+      <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it.</li>
+      <li>Double-click <code>ext-gauge.html</code>. It opens as a file on your computer.</li>
+      <li>Press “▶ Try sample” to see every kind of result on made-up data, then choose the extensions folder of your app (the page shows where it is).</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-13):</strong> 44 unit tests pass in CI on Ubuntu, Windows and macOS, and 25 of 25 real-browser tests of <code>ext-gauge.html</code> pass. On 26 public extensions (editor, Chrome and Firefox), none was marked known malicious or notable. Replaying 63 real updates of 7 popular editor extensions from Open VSX flagged 1, <code>ms-python.python</code> 2025.12.0, which started installing another extension: the kind of change the rule is for. In a decoy test with fake secret files in a home folder, none of them was opened, in normal or Deep mode, by the command line or the browser page. <a href="https://github.com/proofgauge/ext-gauge/blob/main/reports/offline-proof-2026-12-13.md">offline-proof</a> ran a 14-step scenario on <code>ext-gauge.html</code>: PASS, 0 outside requests.</p>
+    <p><strong>Known limits:</strong> it cannot prove an extension is safe and does not replace antivirus software or store review. It cannot see that a browser extension was sold to a new owner in the store. The built-in list of known malicious extensions is a short, hand-made, dated list (2 entries as of 2026-12-13). Real installations on Windows and macOS computers have not been checked yet; folder locations come from official documentation and source code. Only our own tests have used it.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/ext-gauge">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/ext-gauge/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
+      &nbsp; <a href="https://github.com/proofgauge/ext-gauge/blob/main/reports/verification-2026-12-13.md">Verification notes</a>
+      &nbsp; <a href="https://github.com/proofgauge/ext-gauge/actions">CI runs</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
     <h3 id="en-agent-noentry">agent-noentry: keep AI coding agents from reading your secrets</h3>
     <p><strong>What it does:</strong> agent-noentry finds the files in your project that hold passwords and API keys (secret strings, like passwords, that let a program use an online service). It then makes a settings file that tells your AI coding tool, such as Grok Build, Claude Code or Codex, not to read those files. It is one HTML file that runs offline in your browser.</p>
     <p><strong>Who it is for:</strong> anyone building an app or website with an AI coding tool, including people who are new to programming.</p>
@@ -411,7 +508,8 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 
     <h3 id="en-offline-proof">offline-proof: check whether an “offline” app really stays offline</h3>
     <p><strong>What it does:</strong> offline-proof opens a single HTML file, a local folder or a local web app (an app you use in a browser) in a real headless Chromium browser. “Headless” means the browser runs without showing a window, and Chromium is the open-source browser that Google Chrome and Microsoft Edge are built on. It runs the page once normally and once with the network switched off, and records every attempt the page makes to reach anything outside itself. The verdict is PASS, FAIL or INCONCLUSIVE (the check could not finish, and it never counts as a pass). Reports come as HTML, JSON and Markdown files.</p>
-    <p><strong>Who it is for:</strong> people who publish or review apps that promise “works offline”, “no network” or “your data never leaves this computer”.</p>
+    <p><strong>New in v0.2.0: live website mode (<code>--url</code>).</strong> Many web tools say “runs in your browser, nothing is uploaded”. <code>--url</code> checks that claim on a live site with a <em>canary</em>: a made-up test sentence (or a tiny made-up test file) carrying a random code. offline-proof types it in, presses at most one safe button such as “Convert”, and searches everything the page tries to send for that code, even if it was turned into base64, hex, compressed data or only a hash. By default (<code>--forward hold</code>) requests that could carry data after input are stopped inside the browser, so nothing is actually sent. For pages behind a login or a robot check, <code>--assist</code> opens a visible browser and you do the steps yourself. Results: NO_CANARY_LEAK, CANARY_LEAKED, INCONCLUSIVE (never a pass) or POST_INPUT_NETWORK_ACTIVITY (something was sent after input, but the canary was not found in it). <code>--demo</code> runs a self-test on 16 built-in practice sites with no internet. Only test sites you own or have permission to test. Local-file checks work as before.</p>
+    <p><strong>Who it is for:</strong> people who publish or review apps that promise “works offline”, “no network” or “your data never leaves this computer”, and people who want to check a web tool before pasting real data into it.</p>
     <p><strong>Two ways to use it:</strong> beginners can use the guided mode (<code>npm start</code>), which asks three questions and explains the result in plain words. Developers can use the command line (Pro CLI) and GitHub Actions for automatic checks (CI).</p>
     <p><strong>Quick start (3 steps):</strong></p>
     <ol>
@@ -421,10 +519,11 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     </ol>
     <p><strong>Verified results (our own tools, 2026-12-12):</strong> we audited 11 of our own published HTML files (10 proofgauge tools plus one guide page) with operation scenarios: all 11 PASS. One extra save-to-file run on 申告ノート was INCONCLUSIVE and is reported as not verified. In a control run, all 27 faults planted into 9 of the tools were caught. 42 tests pass in CI on Ubuntu, Windows and macOS.</p>
     <p><strong>Known limits:</strong> Chromium only. Buttons and code paths not covered by a scenario are not seen. Inline scripts refused by a page's own security policy (CSP) are noted, not failed. Not published to npm yet.</p>
-    <p>Free and MIT licensed.</p>
+    <p>Free and MIT licensed. 115 tests (42 for local files, 73 for live websites) pass in CI.</p>
     <p>
       <a class="btn" href="https://github.com/proofgauge/offline-proof">Project page</a>
       &nbsp; <a href="https://github.com/proofgauge/offline-proof/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
+      &nbsp; <a href="https://github.com/proofgauge/offline-proof/blob/main/docs/live-site-en.md">Live website guide</a>
       &nbsp; <a href="https://github.com/proofgauge/offline-proof/tree/main/reports">Audit reports</a>
     </p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
@@ -470,8 +569,9 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     </p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
 
-    <h3 id="en-trust-gate">trust-gate: check a folder before you let an AI agent work in it</h3>
+    <h3 id="en-trust-gate">trust-gate: check a folder before you let an AI agent work in it (v0.2.0)</h3>
     <p><strong>What it does:</strong> when you open a downloaded project in Grok Build, Claude Code, Cursor or Codex and click “trust”, the project's own settings can start running commands on your computer, connect to outside servers, switch off the “may I?” prompts, or hide instructions in invisible characters. trust-gate reads those settings <em>first</em> and tells you, in plain words, which file and line, why it matters and what to check. It only reads files: it never runs a hook, script or server and never goes online. Verdicts: PASS, WARN, FAIL, or INCONCLUSIVE (a file could not be read; never a pass). Reports come as HTML, JSON, Markdown and text.</p>
+    <p><strong>New in v0.2.0:</strong> when an AI agent asks “may I run this?” and you answer “yes, and don’t ask again”, the whole command is saved in a settings file. If the command contained a key, token or password, that is saved too. trust-gate now looks for such saved secrets in “always allow” rules (Claude Code, Grok Build, Cursor, Codex). Secret values are never printed: you see a known prefix such as <code>sk-ant-</code> and then masking, plus the first thing to do (revoke or rotate the key at the service that issued it). A secret in a file committed to git is FAIL; in an untracked or git-ignored file it is WARN. <code>--git-history</code> reads past commits of those settings files with read-only git commands and looks for keys that were committed and later deleted; if git is missing, the repository is shallow or a limit is reached, the result is INCONCLUSIVE, not a pass. <code>--audit-home</code> now also checks your own saved approvals on this computer for secrets, without opening credential files. One detector masks everything that is printed.</p>
     <p><strong>Who it is for:</strong> anyone who downloads a project (a “repository”, a folder of code shared on GitHub) and wants to know whether it is safe to open with an AI agent, plus developers who want a PASS / WARN / FAIL gate in CI.</p>
     <p><strong>Two ways to use it:</strong> beginners use the guided mode (<code>npm start</code>: try the demo, then drag a folder into the window); developers can run <code>npx --yes github:proofgauge/trust-gate .</code> (not on npm yet) and use the exit codes in CI.</p>
     <p><strong>Quick start (3 steps):</strong></p>
@@ -480,7 +580,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
       <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it.</li>
       <li>In a terminal in that folder run <code>npm install</code>, then <code>npm start</code>. Pick the demo first: a safe sample passes and a risky one fails, in a blink (<code>npm run demo</code>). Then drag in the folder you want to check.</li>
     </ol>
-    <p><strong>Verified results (our own tests, 2026-12-12):</strong> 99 tests pass in CI on Ubuntu, Windows and macOS. File paths and formats were taken from each agent's official docs or source code on 2026-12-12 (<a href="https://github.com/proofgauge/trust-gate/blob/main/docs/sources.md">sources</a>). An internal <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/self-audit-2026-12-12.md">self-audit</a> of our own 15 public repositories gave 15 of 15 PASS (no false positives), but none of them ships agent settings, so that run mainly shows that long Japanese and English READMEs do not trigger the hidden-Unicode rules; the rules for hooks, MCP servers and permissions are covered by the test suite. Its HTML reports passed an <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/offline-proof-2026-12-12.md">offline-proof check</a> with 0 outside requests.</p>
+    <p><strong>Verified results (our own tests, v0.2.0, 2026-12-13):</strong> 153 tests (the 99 from 0.1.0 plus 54 new ones) pass on Linux with Node.js 20 and 24, and CI passes on Ubuntu, Windows and macOS. Four v0.2.0 HTML reports were re-checked with offline-proof: 0 outside requests each (<a href="https://github.com/proofgauge/trust-gate/blob/main/reports/offline-proof-v0.2-2026-12-13.md">report</a>). A <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/self-audit-v0.2-2026-12-13.md">v0.2.0 self-audit</a> ran <code>--git-history</code> on 13 of our own repositories: all PASS, but they ship no agent settings, so this only shows there were no false alarms. Earlier 0.1.0 checks: File paths and formats were taken from each agent's official docs or source code on 2026-12-12 (<a href="https://github.com/proofgauge/trust-gate/blob/main/docs/sources.md">sources</a>). An internal <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/self-audit-2026-12-12.md">self-audit</a> of our own 15 public repositories gave 15 of 15 PASS (no false positives), but none of them ships agent settings, so that run mainly shows that long Japanese and English READMEs do not trigger the hidden-Unicode rules; the rules for hooks, MCP servers and permissions are covered by the test suite. Its HTML reports passed an <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/offline-proof-2026-12-12.md">offline-proof check</a> with 0 outside requests.</p>
     <p><strong>Known limits:</strong> it is a static check: it cannot see what a remote server or a downloaded package will do, and PASS covers only the files and rules checked in that run. It does not read application source code. Prompt-injection wording is found with a fixed phrase list, so rephrased text is missed. The self-audit is internal; there is no third-party audit and no outside adoption.</p>
     <p>
       <a class="btn" href="https://github.com/proofgauge/trust-gate">Project page</a>
