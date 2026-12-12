@@ -257,6 +257,17 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     </article>
 
     <article class="card">
+      <h3>offline-proof <span class="repo">「オフラインで動く」を確かめる</span></h3>
+      <p>「オフラインで動く」「通信しない」とうたう HTML の道具や、自分のパソコンで動かす Web アプリ（ブラウザで使うアプリ）を、本物のブラウザ（Chromium。Google Chrome や Microsoft Edge のもとになるブラウザ）で開いて確かめます。ふつうの状態と、ネットワークを切った状態の2回動かして、ページが外へ通信しようとしなかったかを記録します。結果は PASS（外への通信は見つからなかった）・FAIL（外へ通信しようとした、など）・INCONCLUSIVE（最後まで調べられなかった。合格ではありません）のどれかで、HTML・JSON・Markdown の3種類のレポート（結果をまとめた文書）になります。ライセンス（利用条件）は MIT です。</p>
+      <p class="who"><b>こんな人に：</b>「オフラインで動く」「入力した内容がパソコンの外に出ない」と説明するアプリを公開する人、または受け取った側で確かめたい人。</p>
+      <p class="open">はじめかた（初心者向けの案内モード）：① Node.js（このような道具をパソコンで動かす無料のソフト。20以上）を入れる ② 説明ページの緑の「Code」ボタン →「Download ZIP」でダウンロードして展開 ③ そのフォルダでターミナル（文字で命令を打つ画面）を開き、<code>npm install</code> のあと <code>npm start</code> を実行して、3つの質問に答えます。開発者向けには、コマンド1行で動かす使い方と、GitHub Actions（GitHub で自動チェックを走らせる仕組み）での使い方もあります。くわしくは <a href="https://github.com/proofgauge/offline-proof/blob/main/docs/beginner-ja.md">初心者ガイド</a> へ。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/offline-proof">ダウンロード（説明ページ）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/offline-proof/blob/main/README.ja.md">日本語の説明</a>
+      </div>
+    </article>
+
+    <article class="card">
       <h3>grok-receipts <span class="repo">AI の調べものの出典チェック</span></h3>
       <p>AI が書いた調査レポートについて、引用した文や数字が、本当に出典のページに書いてあるかを確かめます。決まった決まりで比べるので、同じ入力ならいつも同じ結果になります。</p>
       <p class="who"><b>こんな人に：</b>AI の調べものの中身を、出典と照らし合わせて確かめたい人。</p>
@@ -282,7 +293,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 </section>
 
 <section id="english" lang="en" aria-labelledby="en-h">
-  <h2 id="en-h">English <span class="en">developer tool</span></h2>
+  <h2 id="en-h">English <span class="en">developer tools</span></h2>
   <div class="panel english">
     <h3>agent-noentry: keep AI coding agents from reading your secrets</h3>
     <p><strong>What it does:</strong> agent-noentry finds the files in your project that hold passwords and API keys (secret strings, like passwords, that let a program use an online service). It then makes a settings file that tells your AI coding tool, such as Grok Build, Claude Code or Codex, not to read those files. It is one HTML file that runs offline in your browser.</p>
@@ -297,6 +308,22 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <p>
       <a class="btn" href="https://github.com/proofgauge/agent-noentry/releases/latest">Download (latest release)</a>
       &nbsp; <a href="https://github.com/proofgauge/agent-noentry">Project page</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h3>offline-proof: check whether an “offline” app really stays offline</h3>
+    <p><strong>What it does:</strong> offline-proof opens a single HTML file, a local folder or a local web app (an app you use in a browser) in a real headless Chromium browser. “Headless” means the browser runs without showing a window, and Chromium is the open-source browser that Google Chrome and Microsoft Edge are built on. It runs the page once normally and once with the network switched off, and records every attempt the page makes to reach anything outside itself. The verdict is PASS, FAIL or INCONCLUSIVE (the check could not finish, and it never counts as a pass). Reports come as HTML, JSON and Markdown files.</p>
+    <p><strong>Who it is for:</strong> people who publish or review apps that promise “works offline”, “no network” or “your data never leaves this computer”.</p>
+    <p><strong>Two ways to use it:</strong> beginners can use the guided mode (<code>npm start</code>), which asks three questions and explains the result in plain words. Developers can use the command line (Pro CLI) and GitHub Actions for automatic checks (CI).</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Install Node.js 20 or newer. Node.js is the free program that runs this kind of tool on your computer.</li>
+      <li>On the project page, press the green “Code” button, choose “Download ZIP”, and unzip it. You do not need Git.</li>
+      <li>Open a terminal (a window where you type commands) in that folder, run <code>npm install</code>, then <code>npm start</code>, and answer the three questions.</li>
+    </ol>
+    <p>Free and MIT licensed.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/offline-proof">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/offline-proof/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
     </p>
     <p class="note">Other developer tools: <a href="https://github.com/proofgauge/grok-receipts">grok-receipts</a> (checks that quotes and numbers in AI research reports really appear in the cited sources) and <a href="https://github.com/proofgauge/xai-docs-watch">xai-docs-watch</a> (a weekly record of changes in the public xAI docs).</p>
   </div>
