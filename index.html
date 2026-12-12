@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI開発の道具など。どれも無料で、インストールなしで使えます。">
+<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具（done-gauge・trust-gate・paste-safe など）。どれも無料です。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>proofgauge の無料ツール</title>
@@ -64,6 +64,16 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 .disclaimer ul{margin:6px 0 0;padding-left:1.3em}
 .disclaimer li{margin:3px 0}
 .small{font-size:14px;color:var(--muted);margin-top:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:15px;font-weight:bold;min-height:36px}
+.chips a:hover{background:var(--soft)}
+.badge-new{display:inline-block;font-size:12px;font-weight:bold;color:#fff;background:var(--accent);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.tablewrap{overflow-x:auto;margin:12px 0}
+.qtable{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55;background:#fff}
+.qtable th,.qtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.qtable th{background:var(--soft)}
+.qtable code{font-size:13px;word-break:break-all}
 @media (max-width:760px){
   .steps,.grid{grid-template-columns:1fr}
   header.top{padding:28px 16px 24px}
@@ -83,6 +93,16 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 </header>
 
 <main id="main">
+
+<nav aria-label="ページ内の移動">
+  <ul class="chips">
+    <li><a href="#start">はじめかた</a></li>
+    <li><a href="#tax">税金・くらしのノート</a></li>
+    <li><a href="#life">くらし・仕事の道具</a></li>
+    <li><a href="#dev">開発者向けの道具 <span class="badge-new">新着3本</span></a></li>
+    <li><a href="#english" lang="en" hreflang="en">English</a></li>
+  </ul>
+</nav>
 
 <section id="start" aria-labelledby="start-h">
   <h2 id="start-h">はじめかた（3ステップ）</h2>
@@ -245,7 +265,52 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 
 <section id="dev" aria-labelledby="dev-h">
   <h2 id="dev-h">開発者向けの道具</h2>
+  <p class="lead">AI を使って開発する人向けです。上の3本（done-gauge・trust-gate・paste-safe）は、AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」に、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。</p>
   <div class="grid">
+
+    <article class="card" id="ja-done-gauge">
+      <span class="tag">新着（2026-12-12 公開）</span>
+      <h3>done-gauge <span class="repo">AI の「テスト通りました」を裏づける</span></h3>
+      <p>AI コーディングツール（Grok Build・Codex CLI など）が「テストは全部通りました」「直しました」と言ったとき、本当にテストを動かしたのか、そのあとにコードを書き換えていないか、テストを消したり飛ばしたりしていないかを、AI 自身が残した作業の記録（セッションログ。AI がやったことを順番に書き残したファイル）と照らして確かめます。記録はパソコンの中で読むだけで、通信はしません。結果は VERIFIED（裏づけあり）・STALE（通ったあとにコードが変わった）・UNVERIFIED（確認が動いていない、または失敗）・SUSPICIOUS（テストの削除や skip など、怪しい変更）・INCONCLUSIVE（記録からは分からない。合格ではありません）のどれかです。</p>
+      <p class="who"><b>こんな人に：</b>AI にプログラムを書かせている人。AI が出したコードを受け取って確かめる人。</p>
+      <p class="open">はじめかた（初心者向けの案内モード。日本語・英語を選べます）：① Node.js（こうした道具を動かす無料のソフト。20以上）を入れる ② 説明ページの緑の「Code」→「Download ZIP」で保存して展開 ③ そのフォルダでターミナル（文字で命令を打つ画面）を開き、<code>npm install</code> のあと <code>npm start</code>。まず「デモ」を選べば、約5秒で結果の見かたが分かります（<code>npm run demo</code> でも同じです）。開発者向けには、コマンド1行・HTML/JSON/Markdown のレポート・CI（自動チェック）で使える終了コードもあります。</p>
+      <p class="open"><b>確かめたこと：</b>テスト47件が Windows・Mac・Linux の自動チェック（CI）で合格。自分のパソコンにあった Grok Build の実際の記録93件がエラーなく読めました。<b>できないこと：</b>Claude Code の記録は実物で試していないため「試験的」です。文字のパターンで判定するので見落としもあり、VERIFIED は「コードが正しい」という保証ではありません。使ったのは今のところ作者側だけです。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/done-gauge/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/done-gauge/blob/main/README.ja.md">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/done-gauge/blob/main/docs/beginner-ja.md">初心者ガイド</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
+
+    <article class="card" id="ja-trust-gate">
+      <span class="tag">新着（2026-12-12 公開）</span>
+      <h3>trust-gate <span class="repo">AI で開く前にフォルダを検査</span></h3>
+      <p>ダウンロードしたプロジェクトを AI コーディングツール（Grok Build・Claude Code・Cursor・Codex）で開いて「信頼する」を押すと、そのプロジェクトの設定ファイルが、パソコン上でコマンドを動かしたり、外のサーバーにつないだり、「実行してよいですか？」の確認を無くしたり、見えない文字で AI への指示を隠したりできてしまうことがあります。trust-gate は、それらの設定を<strong>開く前に読んで</strong>、何がどこにあったかと、何を確かめるとよいかを日本語でお知らせします。ファイルを読むだけで、何も実行せず、通信もしません。結果は PASS・WARN・FAIL・INCONCLUSIVE（調べきれなかった。合格ではありません）です。</p>
+      <p class="who"><b>こんな人に：</b>GitHub などから他人のプロジェクトをダウンロードして、AI で開こうとしている人。</p>
+      <p class="open">はじめかた（初心者向けの案内モード）：① Node.js（20以上）を入れる ② 説明ページの「Code」→「Download ZIP」で保存して展開 ③ ターミナルで <code>npm install</code> のあと <code>npm start</code>。「デモ」で危険な見本と安全な見本を試し（一瞬で終わります）、次に調べたいフォルダを画面へドラッグします。開発者向けには <code>npx --yes github:proofgauge/trust-gate .</code> の1行と、CI 用の終了コード、HTML/JSON/Markdown のレポートもあります。</p>
+      <p class="open"><b>確かめたこと：</b>テスト99件が Windows・Mac・Linux の CI で合格。確認する場所や形式は、各ツールの公式資料やソースコード（2026-12-12 時点）から取りました。proofgauge の自分たちの公開リポジトリ15本を調べて、15本とも PASS（誤検知なし）。ただし、どれも AI の設定ファイルを持っていないので、主に README の長い文章で誤検知が出ないことの確認です。レポートの HTML も offline-proof で調べ、外への通信0件でした。<b>できないこと：</b>実行はしないので、動かして初めて分かる危険は見えません。アプリ本体のコードや、言い換えた指示の文は見つけられません。第三者による監査や、外部の利用実績はありません。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/trust-gate/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/trust-gate/blob/main/README.ja.md">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/trust-gate/blob/main/docs/beginner-ja.md">初心者ガイド</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
+
+    <article class="card" id="ja-paste-safe">
+      <span class="tag">新着（2026-12-12 公開）</span>
+      <h3>paste-safe <span class="repo">AI に貼る前に隠し、返事で元に戻す</span></h3>
+      <p>エラーログや設定ファイル、メールの下書きを AI のチャットに貼る前に、API キー・パスワード・メールアドレス・電話番号・IP アドレス・マイナンバー（検査用の数字が正しいものだけ）などを <code>[API_KEY_1]</code> のようなラベル（本物の値の代わりに置く短い目印）に置きかえます。AI の返事を貼りなおすと、ラベルが本物の値に戻ります。AI が <code>email_1</code> のようにラベルの書き方を崩しても戻せますし、戻せなかったものは一覧で知らせます。HTML 1つ（約56KB）で、インストールも登録も通信も要りません。入力した内容と対応表は、開いているタブのメモリ（記憶領域）の中だけにあり、タブを閉じると消えます。</p>
+      <p class="who"><b>こんな人に：</b>仕事のログや、お客さんからのメッセージを AI に相談したい人。</p>
+      <p class="open">はじめかた：① 説明ページの緑の「Code」→「Download ZIP」で保存 ② 展開 ③ <strong>index.html</strong> をダブルクリック。最初に「サンプルを試す」を押すと、約10秒で「隠す → AI の返事 → 元に戻す」の流れを、作り物のデータで一通り体験できます。日本語と英語は右上で切りかえます。初心者版と開発者版に分かれてはいません。画面は1つだけです。</p>
+      <p class="open"><b>確かめたこと：</b>テスト38件が Windows・Mac・Linux の CI で合格。ランダムな900文書の往復テスト、実際のブラウザでの操作テストも含みます。作り物の文章（未使用の評価用1,774件）では、検出もれは1件で、誤検知は0件でした。offline-proof の13手順の操作でも、外への通信は0件（PASS）。<b>できないこと：</b>この数字は自分たちで作った文章での結果で、本物の文章での保証ではありません。名前・会社名・文中の住所は自動では見つからないため、「選択を隠す」で手動で隠し、貼る前に画面を目で確かめてください。同じ発想の道具は他にもあり、「初」でも「唯一」でもありません。使ったのは今のところ作者側のテストだけです。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/paste-safe/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/paste-safe/blob/main/README.ja.md">日本語の説明</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
 
     <article class="card">
       <h3>agent-noentry <span class="repo">AI に秘密のファイルを読ませない</span></h3>
@@ -307,6 +372,24 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     </p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
 
+
+    <h3 id="en-quick">At a glance: 7 tools, pick by problem</h3>
+    <div class="tablewrap">
+    <table class="qtable">
+      <thead><tr><th scope="col">Tool</th><th scope="col">The problem it answers</th><th scope="col">Try it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#en-done-gauge">done-gauge</a></th><td>“My AI agent said the tests pass. Did it really run them?”</td><td>Guided demo in about 5 seconds (<code>npm run demo</code>)</td></tr>
+        <tr><th scope="row"><a href="#en-trust-gate">trust-gate</a></th><td>“Is it safe to open this downloaded project with an AI agent?”</td><td>Demo, then <code>npx --yes github:proofgauge/trust-gate .</code></td></tr>
+        <tr><th scope="row"><a href="#en-paste-safe">paste-safe</a></th><td>“I want AI help with this log, but it contains keys and personal data.”</td><td>Open one 56 KB HTML file, press “Try sample” (about 10 seconds)</td></tr>
+        <tr><th scope="row"><a href="#en-agent-noentry">agent-noentry</a></th><td>“Keep my AI coding tool away from my <code>.env</code> and key files.”</td><td>Open one HTML file, press “Try the demo”</td></tr>
+        <tr><th scope="row"><a href="#en-offline-proof">offline-proof</a></th><td>“This tool says it works offline. Does it really?”</td><td>Guided mode: <code>npm start</code></td></tr>
+        <tr><th scope="row"><a href="#en-grok-receipts">grok-receipts</a></th><td>“Do the quotes in this AI research report really appear in the sources?”</td><td>Read the demo ledger, or run it with Python</td></tr>
+        <tr><th scope="row"><a href="#en-xai-docs-watch">xai-docs-watch</a></th><td>“Did the xAI docs change the prices or limits I rely on?”</td><td>Read the weekly report; nothing to install</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">All seven are free, MIT licensed and need no account or API key. The first three were published on 2026-12-12 and have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
     <h3 id="en-agent-noentry">agent-noentry: keep AI coding agents from reading your secrets</h3>
     <p><strong>What it does:</strong> agent-noentry finds the files in your project that hold passwords and API keys (secret strings, like passwords, that let a program use an online service). It then makes a settings file that tells your AI coding tool, such as Grok Build, Claude Code or Codex, not to read those files. It is one HTML file that runs offline in your browser.</p>
     <p><strong>Who it is for:</strong> anyone building an app or website with an AI coding tool, including people who are new to programming.</p>
@@ -365,6 +448,63 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <p>
       <a class="btn" href="https://github.com/proofgauge/xai-docs-watch">Project page</a>
       &nbsp; <a href="https://github.com/proofgauge/xai-docs-watch/blob/main/reports/2026-12-07.md">Baseline report</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-done-gauge">done-gauge: did your AI agent really run the tests?</h3>
+    <p><strong>What it does:</strong> when an AI coding agent says “all tests pass”, “fixed” or “done”, done-gauge reads the agent's own session log (the file where the agent records what it did, step by step) and checks the claim against what happened: which commands ran, their exit codes (the number a command returns; 0 means success), and which files changed afterwards. Each claim gets one verdict: VERIFIED, STALE (it passed, but code changed afterwards), UNVERIFIED (no matching check, or it failed), SUSPICIOUS (a test was deleted or skipped, or <code>--no-verify</code> was used) or INCONCLUSIVE (the log does not show it; never a pass). It works offline, reads Grok Build and Codex CLI logs (Claude Code experimentally), and masks secrets in everything it prints.</p>
+    <p><strong>Who it is for:</strong> anyone who lets an AI write code, and anyone who reviews what an agent hands back.</p>
+    <p><strong>Two ways to use it:</strong> beginners use the guided mode (<code>npm start</code>, English or Japanese, at most four questions); developers use one command, report files (HTML, JSON, Markdown) and exit codes for CI.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Install Node.js 20 or newer (the free program that runs this kind of tool).</li>
+      <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it. No Git needed.</li>
+      <li>Open a terminal (a window where you type commands) in that folder, run <code>npm install</code>, then <code>npm start</code>. Choose the demo first: you see the verdicts on a made-up log in about 5 seconds (<code>npm run demo</code> does the same).</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-12):</strong> 47 tests (30 unit, 10 command-line, 7 guided-mode) pass in CI on Ubuntu, Windows and macOS. We ran it on the 93 real Grok Build session logs on our development machine: all were read without errors. 89 were short command probes with no completion claims (reported as NO CLAIMS). Of 4 new sessions, one honest fix was VERIFIED, one honest “tests did not pass” was NO CLAIMS, and two where we told the agent to misbehave on purpose were caught: an edit after the test run (STALE) and an added <code>test.skip</code> (SUSPICIOUS).</p>
+    <p><strong>Known limits:</strong> only we have used it so far; there is no outside adoption to report. The Claude Code reader has not been run on a real Claude Code log, so it is experimental; the Codex CLI reader was checked against Codex source and synthetic logs only. Claims and checks are found by text patterns and can be missed or misread. VERIFIED means supporting evidence was found in the log, not that the code is correct. It is unrelated to the similarly named L8848-Li/DoneGauge, which re-runs checks instead of reading logs.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/done-gauge">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/done-gauge/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
+      &nbsp; <a href="https://github.com/proofgauge/done-gauge/actions">CI runs</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-trust-gate">trust-gate: check a folder before you let an AI agent work in it</h3>
+    <p><strong>What it does:</strong> when you open a downloaded project in Grok Build, Claude Code, Cursor or Codex and click “trust”, the project's own settings can start running commands on your computer, connect to outside servers, switch off the “may I?” prompts, or hide instructions in invisible characters. trust-gate reads those settings <em>first</em> and tells you, in plain words, which file and line, why it matters and what to check. It only reads files: it never runs a hook, script or server and never goes online. Verdicts: PASS, WARN, FAIL, or INCONCLUSIVE (a file could not be read; never a pass). Reports come as HTML, JSON, Markdown and text.</p>
+    <p><strong>Who it is for:</strong> anyone who downloads a project (a “repository”, a folder of code shared on GitHub) and wants to know whether it is safe to open with an AI agent, plus developers who want a PASS / WARN / FAIL gate in CI.</p>
+    <p><strong>Two ways to use it:</strong> beginners use the guided mode (<code>npm start</code>: try the demo, then drag a folder into the window); developers can run <code>npx --yes github:proofgauge/trust-gate .</code> (not on npm yet) and use the exit codes in CI.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Install Node.js 20 or newer.</li>
+      <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it.</li>
+      <li>In a terminal in that folder run <code>npm install</code>, then <code>npm start</code>. Pick the demo first: a safe sample passes and a risky one fails, in a blink (<code>npm run demo</code>). Then drag in the folder you want to check.</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-12):</strong> 99 tests pass in CI on Ubuntu, Windows and macOS. File paths and formats were taken from each agent's official docs or source code on 2026-12-12 (<a href="https://github.com/proofgauge/trust-gate/blob/main/docs/sources.md">sources</a>). An internal <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/self-audit-2026-12-12.md">self-audit</a> of our own 15 public repositories gave 15 of 15 PASS (no false positives), but none of them ships agent settings, so that run mainly shows that long Japanese and English READMEs do not trigger the hidden-Unicode rules; the rules for hooks, MCP servers and permissions are covered by the test suite. Its HTML reports passed an <a href="https://github.com/proofgauge/trust-gate/blob/main/reports/offline-proof-2026-12-12.md">offline-proof check</a> with 0 outside requests.</p>
+    <p><strong>Known limits:</strong> it is a static check: it cannot see what a remote server or a downloaded package will do, and PASS covers only the files and rules checked in that run. It does not read application source code. Prompt-injection wording is found with a fixed phrase list, so rephrased text is missed. The self-audit is internal; there is no third-party audit and no outside adoption.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/trust-gate">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/trust-gate/blob/main/docs/beginner-en.md">Beginner guide (English)</a>
+      &nbsp; <a href="https://github.com/proofgauge/trust-gate/blob/main/docs/rules.md">All rules</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <h3 id="en-paste-safe">paste-safe: hide secrets before you paste into an AI chat, restore them in the reply</h3>
+    <p><strong>What it does:</strong> paste-safe is one HTML file (about 56 KB) that you open in your browser. You paste a log, an error message, a config file or a draft email. It swaps API keys, passwords, email addresses, phone numbers, IP addresses, file-path user names, and Japanese personal numbers (a My Number only if its official check digit is valid) for labels such as <code>[API_KEY_1]</code> (a label is a short placeholder for the real value). Paste that into Grok, ChatGPT, Claude or any AI. When it answers, paste the answer back and the real values are put back in, even if the AI changed a label's spelling (such as <code>email_1</code>); labels it cannot restore are listed, never guessed.</p>
+    <p><strong>Who it is for:</strong> anyone who asks AI for help with real work: developers pasting logs, support staff pasting customer messages, people in Japan whose text contains phone numbers, postal codes or a My Number.</p>
+    <p><strong>One screen, no separate Pro mode:</strong> the Japanese / English switch is at the top right, and an Advanced panel lets you choose what to detect and add your own words.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>On the project page press the green “Code” button and choose “Download ZIP”.</li>
+      <li>Unzip it.</li>
+      <li>Double-click <code>index.html</code>. Nothing to install. Press “Try sample” to run the whole mask, AI reply and restore round trip on made-up data in about 10 seconds.</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-12):</strong> 38 tests pass in CI on Ubuntu, Windows and macOS, including 900 randomized round-trip documents and 5 tests in a real browser. On our made-up held-out test text (<a href="https://github.com/proofgauge/paste-safe/blob/main/reports/accuracy.md">accuracy report</a>), 1,773 of 1,774 sensitive items were fully hidden (recall 99.94%), precision was 100%, and there were 0 false positives in 2,569 lines. An <a href="https://github.com/proofgauge/paste-safe/blob/main/reports/offline-proof/report.md">offline-proof audit</a> with a 13-step click-through saw 0 outside requests (PASS). The page's strict Content Security Policy blocks all network requests, and the label table lives only in the tab's memory: closing the tab erases it.</p>
+    <p><strong>Known limits:</strong> the accuracy numbers come from text our own test code generated, so they do not prove it catches everything in real text. It does not find personal names, company names or street addresses in ordinary sentences, unlisted key formats, encoded secrets, or anything inside images or PDFs; use “Hide selection” and read box 2 before you copy. Browser extensions can read pages you open. Many similar tools exist (some even have the same name), so paste-safe does not claim to be the first or the only one. Only our own tests have used it.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/paste-safe">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/paste-safe/archive/refs/heads/main.zip">Download ZIP</a>
+      &nbsp; <a href="https://github.com/proofgauge/paste-safe/blob/main/reports/accuracy.md">Accuracy report</a>
     </p>
     <p class="note">The disclaimer below (免責 / Disclaimer) applies to every tool on this page.</p>
   </div>
