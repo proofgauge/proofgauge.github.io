@@ -41,7 +41,7 @@ export async function status() {
 }
 export const REASONS = {
   format: "That doesn't look like a license key. It starts with STATEMENTPROOF- and has letters, numbers and dashes. Copy it again from your receipt email or your Polar customer portal.",
-  not_found: "We couldn't find that key. Check that you copied the whole key with no extra spaces. Keys from other proofgauge products won't work here.",
+  not_found: "We couldn't find an active key matching that. Check that you copied the whole key with no extra spaces (keys from other proofgauge products won't work here). If you had the yearly plan, it may have ended — you can renew from the Pricing section.",
   network: "We couldn't reach the license server. Check your internet connection and try again. (Conversion itself works offline.)",
   busy: "The license server is busy. Wait a minute and try again.",
   server: "The license server had a problem. Try again in a few minutes.",

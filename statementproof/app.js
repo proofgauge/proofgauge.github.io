@@ -325,7 +325,7 @@ function init() {
   $("#lic-form").addEventListener("submit", submitLicense);
   $("#lic-remove").addEventListener("click", () => { lic.forget(); S.pro = false; syncLicenseUI(); render(); $("#lic-msg").textContent = "Removed from this browser."; });
   render(); updateMeter();
-  lic.status().then(s => { S.pro = !!s.pro; S.licenseDisplay = s.display; if (s.note === "offline") toast("Pro: couldn't re-check your key (offline). Still active for now."); syncLicenseUI(); render(); updateMeter(); });
+  lic.status().then(s => { S.pro = !!s.pro; S.licenseDisplay = s.display; if (s.note === "offline") toast("Pro: couldn't re-check your key (offline). Still active for now."); else if (!s.pro && s.note && s.note !== "recheck_failed") toast("Your Pro key is no longer active (for example, a yearly plan ended). The free version still works."); syncLicenseUI(); render(); updateMeter(); });
   if (new URLSearchParams(location.search).has("purchased")) setTimeout(() => { openLicense(); $("#lic-msg").className = "ok"; $("#lic-msg").textContent = "Thanks for buying Pro! Paste the license key from your receipt email (or Polar customer portal)."; }, 400);
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
   // preload the PDF worker so conversion works offline once the page has loaded
