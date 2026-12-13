@@ -1,0 +1,10 @@
+StatementProof third-party notice
+
+pdf.js (pdfjs-dist) version 4.10.38
+Copyright Mozilla Foundation and pdf.js contributors
+Licensed under the Apache License, Version 2.0 (see pdfjs/LICENSE)
+Source: https://github.com/mozilla/pdf.js  (npm: pdfjs-dist@4.10.38)
+Files used unmodified: build/pdf.min.mjs -> pdfjs/pdf.min.js, build/pdf.worker.min.mjs -> pdfjs/pdf.worker.min.js, cmaps/, standard_fonts/ (renamed .mjs to .js only).
+Font data in standard_fonts/ is covered by the licenses included in that folder.
+
+StatementProof's own code (index.html, app.js, engine.js, exporters.js, license.js, sw.js, app.css) is (c) proofgauge, all rights reserved.

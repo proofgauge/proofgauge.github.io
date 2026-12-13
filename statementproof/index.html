@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.polar.sh; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bank Statement PDF to CSV, Excel &amp; QuickBooks — Private and Balance-Checked | StatementProof</title>
+<meta name="description" content="Convert bank and credit card statement PDFs to CSV, Excel, QuickBooks (QBO) and OFX in your browser. Nothing is uploaded. Every conversion is checked against the opening and closing balance. Free for statements up to 3 pages.">
+<link rel="canonical" href="https://proofgauge.github.io/statementproof/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StatementProof — bank statement PDF to CSV, Excel & QuickBooks, balance-checked">
+<meta property="og:description" content="Runs in your browser. Nothing is uploaded. Every conversion is checked against the statement's own opening and closing balance.">
+<meta property="og:url" content="https://proofgauge.github.io/statementproof/">
+<meta property="og:image" content="https://proofgauge.github.io/statementproof/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="vendor/pdfjs/pdf.min.js">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StatementProof","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","url":"https://proofgauge.github.io/statementproof/","description":"Convert bank and credit card statement PDFs to CSV, Excel, QBO and OFX in your browser, with a balance check. Nothing is uploaded.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro (yearly)","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"Pro Lifetime","price":"79","priceCurrency":"USD"}]}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the converter</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="2" width="22" height="28" rx="4" fill="#123a63"/><path d="M8 9h12M8 14h12M8 19h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="7" fill="#0e8a63" stroke="#fff" stroke-width="2"/><path d="M20.8 24.2l2.2 2.2 4-4.2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>StatementProof</a>
+  <nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#accuracy">Accuracy</a><a href="#pricing">Pricing</a><a href="#faq">Help</a></nav>
+  <a class="btn ghost hide-sm" href="#license" data-open-license>Enter license key</a>
+  <a class="btn green" href="#pricing">Get Pro</a>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Bank &amp; credit card statements → CSV · Excel · QuickBooks · OFX</span>
+  <h1>Turn statement PDFs into clean spreadsheets — and prove every number adds up.</h1>
+  <p class="lede">Drop a PDF statement. StatementProof lists every transaction and checks it against the opening and closing balance printed on the statement. If something doesn't add up, it tells you which row. Your file never leaves your device.</p>
+  <ul class="chips"><li>Nothing is uploaded</li><li>No account or sign-up</li><li>Works offline</li><li>Balance check on every file</li><li>Free for statements up to 3 pages</li></ul>
+
+  <div class="app" id="app">
+    <div class="apptop">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-view="simple" aria-pressed="true">Simple view</button><button type="button" data-view="advanced" aria-pressed="false">Advanced view</button></div>
+      <span id="meter" aria-live="polite">Requests to other servers since this page opened: 0</span>
+      <span class="row"><span id="plan" class="plan free">Free</span></span>
+    </div>
+    <div id="drop" class="drop">
+      <svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="26" height="36" rx="4" fill="#e8eef6" stroke="#123a63" stroke-width="2"/><path d="M15 14h14M15 20h14M15 26h9" stroke="#123a63" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="36" r="9" fill="#0e8a63"/><path d="M35 41v-10M31 35l4-4 4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Drop your statement PDF here</h2>
+      <div class="row"><button type="button" class="btn big" id="choose">Choose a PDF</button><button type="button" class="btn ghost big" data-sample="sample-bank-statement.pdf">Try a sample statement</button></div>
+      <small>Use the PDF you download from online banking (not a scan or photo). The file is read inside this browser tab.</small>
+      <small><a href="#" data-sample="sample-missing-row.pdf">Or see what happens when a statement doesn't add up →</a></small>
+      <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+    <div id="progress" hidden><p id="progress-text" class="muted small">Reading…</p><div class="bar"><div id="progress-bar"></div></div></div>
+    <div id="result" hidden></div>
+  </div>
+</div></section>
+
+<section class="block" id="how"><div class="wrap">
+  <h2>Three steps. About ten seconds.</h2>
+  <p class="sub">No install and no account. It works in Chrome, Edge, Firefox and Safari on a computer, tablet or phone.</p>
+  <ol class="steps">
+    <li><b>Drop your PDF</b>Download your statement from online banking and drop it in the box above. Password-protected PDFs are fine — the password is used only in this tab.</li>
+    <li><b>Read the balance check</b>A green tick means opening balance + money in − money out equals the closing balance on the statement, to the cent. Red means stop and look — we show you where.</li>
+    <li><b>Download</b>CSV for Excel, Google Sheets, QuickBooks Online and Xero. Pro adds Excel (.xlsx), QuickBooks Web Connect (.qbo) and OFX.</li>
+  </ol>
+</div></section>
+
+<section class="block" id="check"><div class="wrap grid2">
+  <div>
+    <h2>Why the balance check matters</h2>
+    <p class="sub">Most converters hand you a spreadsheet and hope. A single missed or doubled row means your books are wrong, and you find out at month-end — or never.</p>
+    <p class="formula">Opening balance + money in − money out <span>=</span> closing balance</p>
+    <ul class="ticks">
+      <li>Checked against the figures printed <b>on your statement</b>, not against itself.</li>
+      <li>If the statement has a running balance column, every single row is checked too.</li>
+      <li>When it doesn't match, you get the difference, the first row where it breaks, and a likely cause (for example “equals the amount on row 23 — that row may be missing”).</li>
+      <li>Layouts it can't read are refused with a reason, instead of giving you a wrong file.</li>
+    </ul>
+  </div>
+  <figure><img class="shot" src="img/shot-fail.png" width="1080" height="680" alt="StatementProof showing a failed balance check: the difference equals one transaction amount, so a row may be missing" loading="lazy"><figcaption>A real screenshot: a test statement with one row removed. StatementProof catches it.</figcaption></figure>
+</div></section>
+
+<section class="block" id="privacy"><div class="wrap">
+  <h2>Your statement stays on your device. You can check that yourself.</h2>
+  <p class="sub">Bank statements contain your account numbers, salary and spending. They shouldn't be uploaded to a stranger's server just to make a spreadsheet.</p>
+  <div class="trustgrid">
+    <div class="card"><h3>No server to upload to</h3><p>This page is plain files on GitHub Pages. The PDF is read by <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (the PDF reader built into Firefox) running in your tab. There is no StatementProof server.</p></div>
+    <div class="card"><h3>Locked down by the browser</h3><p>The page's security policy only allows network requests to this site and to Polar's license check. Even a bug couldn't send your file anywhere else. The license check sends your license key only — never statement data.</p></div>
+    <div class="card"><h3>Test it in 30 seconds</h3><p>Load this page, then turn off Wi-Fi and convert a statement — it still works. Or open your browser's developer tools → Network tab while converting. Requests to other servers since this page opened: <span class="live" id="privacy-live">0</span></p></div>
+  </div>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap grid2">
+  <figure><img class="shot" src="img/shot-pass.png" width="1080" height="680" alt="StatementProof after converting a two-page bank statement: balance check passed, totals, download options and the transaction table" loading="lazy"><figcaption>A real screenshot of the sample statement (fictional bank, fictional data).</figcaption></figure>
+  <div>
+    <h2>Simple when you want it. Precise when you need it.</h2>
+    <p class="sub"><b>Simple view</b> is three clicks: drop, check, download.</p>
+    <p><b>Advanced view</b> is for bookkeepers and anyone who wants control:</p>
+    <ul class="ticks">
+      <li>Edit any date, description or amount, or remove a row — the balance check re-runs instantly.</li>
+      <li>Fix how columns are read (money in / out / balance), date order (US or UK/EU) and number style (1,234.56 or 1.234,56).</li>
+      <li><b>Pro:</b> remember a fix for each bank, so next month's statement just works.</li>
+      <li><b>Pro:</b> category rules (“payroll =&gt; Income”), several statements at once merged into one file, and a balance check report for your records.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="block" id="accuracy"><div class="wrap">
+  <h2>Measured accuracy, not marketing numbers</h2>
+  <p class="sub">We tested StatementProof on statements we generated ourselves with fictional banks and fictional data — never real customer files. Here is exactly what we measured.</p>
+  <div class="tscroll"><table class="acc">
+    <thead><tr><th>Test set</th><th>Statements</th><th>Balance check passed</th><th>Rows read exactly right<br><span class="muted small">(date, description and amount)</span></th><th>Problems caught</th></tr></thead>
+    <tbody>
+      <tr><td><b>Development set</b> — 6 layouts we tuned on: US checking, UK current account, signed amount column, credit card, European 1.234,56 numbers, CR/DR suffixes</td><td>48</td><td>48 of 48</td><td>1,815 of 1,815</td><td>A scanned PDF and a letter (not a statement) were both refused with an explanation</td></tr>
+      <tr><td><b>Held-out set</b> — 6 layouts written after tuning and run once: date printed once per day, no running balance, ($1.00) negatives, trailing minus, text drawn letter by letter, two-line headings</td><td>30</td><td>29 of 30</td><td>772 of 773</td><td>The one miss was flagged red (overlapping text), not silently wrong</td></tr>
+      <tr><td><b>Tampered statements</b> — one transaction removed, original closing balance kept</td><td>3</td><td>—</td><td>—</td><td>3 of 3 flagged as not matching</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Synthetic statements are cleaner than real ones. Real banks use many more layouts, so your results may differ — which is exactly why every conversion shows its own balance check. Tested 14 Dec 2026. Download the test set (PDFs, expected results and the generator) to check our numbers: <a href="testset/statementproof-testset.zip">statementproof-testset.zip</a>.</p>
+</div></section>
+
+<section class="block" id="works"><div class="wrap grid2">
+  <div class="card"><h3>Works with</h3><ul class="ticks">
+    <li>PDF statements downloaded from online banking (they contain real text)</li>
+    <li>Bank accounts and credit cards; one or two amount columns; with or without a running balance</li>
+    <li>Dates like 01/31, 31/01/2026, 2026-01-31, 31 Jan 2026, Jan 31, 31-Jan-26</li>
+    <li>Amounts like 1,234.56 · 1.234,56 · (12.00) · 12.00- · 12.00 DR</li>
+    <li>Descriptions that wrap onto two or three lines, and tables that continue over many pages</li>
+    <li>Password-protected PDFs (you type the password; it stays in the tab)</li>
+  </ul></div>
+  <div class="card"><h3>Doesn't work with (yet)</h3><ul class="crosses">
+    <li>Scanned paper statements and photos — there is no text to read, and we don't guess numbers with OCR</li>
+    <li>Statements that aren't in English column headings</li>
+    <li>Amounts without decimals (for example Japanese yen statements)</li>
+    <li>Investment or brokerage statements</li>
+  </ul><p class="muted small">If a file isn't supported, StatementProof says so and explains why. You never get a half-right file without a warning.</p></div>
+</div></section>
+
+<section class="block" id="compare"><div class="wrap">
+  <h2>How it compares</h2>
+  <p class="sub">Prices are from each product's own website, checked on 14 December 2026. Please check their sites for current details.</p>
+  <div class="tscroll"><table class="cmp">
+    <thead><tr><th>Product</th><th>Where your statement goes</th><th>Price</th><th>Free option</th><th>Scans (OCR)</th></tr></thead>
+    <tbody>
+      <tr class="us"><td>StatementProof</td><td>Stays in your browser</td><td>$39/year or $79 once</td><td>Unlimited statements up to 3 pages (CSV)</td><td>No</td></tr>
+      <tr><td><a href="https://localstatements.com/pricing" rel="nofollow noopener">LocalStatements</a></td><td>Stays in your browser</td><td>$49/year; $79/year with OCR</td><td>First statement</td><td>With Premium</td></tr>
+      <tr><td><a href="https://alchemforge.com/converter.html" rel="nofollow noopener">Alchemforge Converter</a></td><td>Windows app on your PC</td><td>$129 once</td><td>Free tier</td><td>Yes</td></tr>
+      <tr><td><a href="https://bankstmtconverter.com/on-premise" rel="nofollow noopener">BankStmt Desktop</a></td><td>Mac app on your computer</td><td>$299 once</td><td>1-day trial</td><td>Yes</td></tr>
+      <tr><td><a href="https://docuclipper.com/pricing/" rel="nofollow noopener">DocuClipper</a></td><td>Uploaded to their cloud</td><td>From $29/month for 60 pages ($20.30/month billed yearly)</td><td>14-day trial</td><td>Yes</td></tr>
+      <tr><td><a href="https://www.moneythumb.com/shop/convert2qbo-online/" rel="nofollow noopener">MoneyThumb Online</a></td><td>Uploaded to their cloud</td><td>From $24.95/month for 5 statements</td><td>Free trial</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Honest note: if you need to convert scanned paper statements, choose a tool with OCR. If your statements are downloaded PDFs, StatementProof has the lowest yearly price in this table, a lifetime option, a free tier you can keep using for short statements, and a public test set so you can check our accuracy numbers.</p>
+</div></section>
+
+<section class="block" id="pricing"><div class="wrap">
+  <h2>Simple pricing</h2>
+  <p class="sub">Try it free on your own statements first. Pro is one key for you, on all of your own devices. No per-page credits.</p>
+  <div class="prices">
+    <div class="price"><h3>Free</h3><p class="amt">$0</p><p class="per">no account needed</p>
+      <ul class="ticks"><li>Unlimited statements up to 3 pages each</li><li>Balance check on every file, any length</li><li>CSV for Excel, Google Sheets, QuickBooks Online and Xero</li><li>Simple and Advanced views, row editing</li></ul>
+      <a class="btn ghost" href="#app">Convert a statement</a></div>
+    <div class="price"><h3>Pro — yearly</h3><p class="amt">$39<small>/year</small></p><p class="per">about $3.25 a month · cancel any time</p>
+      <ul class="ticks"><li>Statements of any length</li><li>Excel (.xlsx), QuickBooks (.qbo) and OFX</li><li>Several statements at once, merged into one file</li><li>Saved fixes per bank and category rules</li><li>Balance check report (CSV)</li></ul>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_ArvehFjvwb6djFsmeDeSnufWlCvgUG7U4QKmS0lIoXK" rel="noopener">Get Pro yearly</a></div>
+    <div class="price best"><span class="tag">Best value</span><h3>Pro — lifetime</h3><p class="amt">$79<small> once</small></p><p class="per">pay once, no renewal</p>
+      <ul class="ticks"><li>Everything in Pro</li><li>The key never expires</li><li>Cheaper than yearly from the third year on</li></ul>
+      <a class="btn green" href="https://buy.polar.sh/polar_cl_iGiSmbrw7D8XfDm1Qk5XyQLQYBIq0Ztnyi4wv25eq7l" rel="noopener">Get Pro lifetime</a></div>
+  </div>
+  <p class="muted small">Secure checkout by <a href="https://polar.sh">Polar</a> (merchant of record, handles payment and sales tax/VAT). Your license key arrives on the receipt and in your Polar customer portal. Already bought? <a href="#license" data-open-license>Enter your license key</a>.</p>
+</div></section>
+
+<section class="block" id="faq"><div class="wrap">
+  <h2>Help &amp; answers</h2>
+  <p class="sub">Most problems have a quick fix. If a conversion fails, the message in the app links straight to the right answer here.</p>
+  <div class="faqcols"><div>
+    <details id="help-scanned"><summary>It says “no readable text” or “looks like a scan”</summary><div class="a"><p>Your PDF is a picture of a statement (a scan or a photo), so there is no text inside it to read. Fix: log in to your online banking and download the statement as a PDF from there. Those files contain real text. To check a file yourself: open it and try to select a word with your mouse. If you can't select text, it's a scan.</p></div></details>
+    <details id="help-layout"><summary>It says “couldn't find a transaction table”</summary><div class="a"><p>StatementProof looks for a table heading (such as Date · Description · Amount · Balance) and for lines that start with a date and end with an amount. If neither is found, the file may not be a statement (for example a letter or a tax form), or your bank uses a layout we don't support yet. Things to try: make sure you picked the statement and not a notice; download it again from online banking; if the bank offers “CSV” or “Excel” export directly, use that.</p></div></details>
+    <details id="help-fail"><summary>The balance check failed. What now?</summary><div class="a"><p>Read the reasons in the red box. They show the difference and the first row where the running balance stops matching. Common causes: a row was missed (the difference equals one amount), a row's direction is reversed (the difference is twice an amount), or the statement has fees or interest printed outside the table. Switch to <b>Advanced view</b> to fix the row, the column mapping, or the date order. The check re-runs as you edit. When it turns green, download.</p></div></details>
+    <details id="help-partial"><summary>What does the amber “not fully proven” result mean?</summary><div class="a"><p>Every row matched the running balance column, but we couldn't find the opening and closing balance printed on the statement. The middle of the statement is proven; compare the first and last balance with your PDF yourself.</p></div></details>
+    <details id="help-open"><summary>The PDF won't open</summary><div class="a"><p>The file may be damaged or not really a PDF (for example a web page saved with a .pdf name). Download it again from your bank. If it's password-protected, StatementProof will ask for the password.</p></div></details>
+    <details><summary>The dates look wrong (month and day swapped)</summary><div class="a"><p>Dates like 03/04 can mean 3 April or March 4. StatementProof decides automatically from the other dates in the file and tells you when it had to guess. To change it, open <b>Advanced view</b> → Date order.</p></div></details>
+    <details><summary>Money in and money out are the wrong way round</summary><div class="a"><p>In the downloaded file, money in is positive and money out is negative — for credit cards too (a purchase is negative, a payment is positive), which is what QuickBooks and Xero expect. If your statement uses a different convention, open <b>Advanced view</b> and change “Statement type” or the column mapping.</p></div></details>
+  </div><div>
+    <details id="faq-upload"><summary>Is my statement uploaded anywhere?</summary><div class="a"><p>No. The PDF is opened and read inside your browser tab. The page's security policy only allows requests to this website and to Polar's license check (which receives your license key only). You can confirm it with the counter at the top of the converter, with your browser's Network tab, or by going offline.</p></div></details>
+    <details><summary>Does it work offline?</summary><div class="a"><p>Yes. Once this page has loaded, conversion needs no internet. After your first visit, your browser also keeps a copy so the page can open without a connection.</p></div></details>
+    <details><summary>Which apps can I import the files into?</summary><div class="a"><p><b>CSV</b>: Excel, Google Sheets, Numbers, QuickBooks Online (choose a QuickBooks layout), Xero (choose the Xero layout), Wave and most others. <b>Excel (.xlsx)</b>: transactions plus a “Balance check” sheet. <b>QBO</b>: QuickBooks Web Connect. <b>OFX</b>: Xero, Quicken, Wave, GnuCash, Moneydance and most accounting apps.</p></div></details>
+    <details id="faq-qbo"><summary>QuickBooks says the .qbo bank isn't supported</summary><div class="a"><p>A .qbo file contains a “bank ID”. QuickBooks Desktop only accepts IDs it recognises. The default is 3000. If QuickBooks rejects it, find your own bank's ID (for example in a .qbo file you downloaded from your bank before, in the line &lt;INTU.BID&gt;) and type it in the “QuickBooks bank ID” box. In QuickBooks Online, uploading the CSV with the QuickBooks layout always works.</p></div></details>
+    <details><summary>Where is my license key? How many devices can I use?</summary><div class="a"><p>The key is on your Polar receipt email and in your Polar customer portal (the link is on the receipt). Click “Enter license key”, paste it, done. Use it on all of your own devices and browsers; enter it once in each. The app re-checks the key with Polar at most once every 7 days (only the key is sent). If you're offline, Pro keeps working for up to 30 days.</p></div></details>
+    <details><summary>How do I cancel the yearly plan?</summary><div class="a"><p>Open the Polar customer portal from your receipt and cancel. Pro keeps working until the end of the year you paid for. The lifetime plan has nothing to cancel.</p></div></details>
+    <details><summary>Is my license key safe in the browser?</summary><div class="a"><p>The key is stored in this browser's local storage so you don't have to type it again. Anyone using your browser profile could see it. To remove it, click “Enter license key” → “Remove key from this browser”. Don't share your key; if it leaks, you can get a new one from the Polar customer portal.</p></div></details>
+  </div></div>
+
+  <div class="disclaimer" id="disclaimer"><b>Disclaimer.</b> StatementProof is provided “as is”, without warranty of any kind. Nothing about it is absolute: banks change their statement layouts, and the technology and rules it relies on change over time. We don't guarantee that any conversion is accurate — always compare the result with your original statement before you rely on it or import it. StatementProof is not accounting, tax or financial advice. To the extent the law allows, the author accepts no liability for any loss, damage or claim arising from its use, including from leaked or shared license keys.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>StatementProof is made by <a href="https://proofgauge.github.io/">proofgauge</a>. Open-source parts: <a href="https://github.com/mozilla/pdf.js">pdf.js</a> (Apache License 2.0), see <a href="vendor/pdfjs/LICENSE">license</a> and <a href="vendor/NOTICE.txt">notice</a>. StatementProof's own code © proofgauge, all rights reserved. The <a href="testset/statementproof-testset.zip">test set</a> is free to use for testing.</p>
+  <p>Sample and test statements use fictional banks and made-up data.</p>
+</div></footer>
+
+<dialog id="license" aria-labelledby="lic-h"><div class="dlg">
+  <button class="close" data-close aria-label="Close">×</button>
+  <h2 id="lic-h">Enter your license key</h2>
+  <p class="muted small" id="lic-state">No license key on this browser.</p>
+  <form id="lic-form"><label for="lic-key">License key</label><input id="lic-key" autocomplete="off" spellcheck="false" placeholder="STATEMENTPROOF-XXXXXXXX-XXXX-…">
+  <div class="row" style="margin-top:12px"><button class="btn green" type="submit">Unlock Pro</button><button class="btn ghost" type="button" id="lic-remove" hidden>Remove key from this browser</button></div></form>
+  <p id="lic-msg" class="muted" aria-live="polite"></p>
+  <p class="muted small">Only the key is sent to Polar to check it. Don't have one? <a href="#pricing" data-close>See pricing</a>.</p>
+</div></dialog>
+
+<dialog id="upgrade" aria-labelledby="up-h"><div class="dlg">
+  <button class="close" data-close aria-label="Close">×</button>
+  <h2 id="up-h">Unlock Pro</h2>
+  <p id="up-reason"></p>
+  <p class="muted small">Pro adds statements of any length, Excel / QBO / OFX, several files at once, saved fixes per bank, category rules and a balance check report.</p>
+  <div class="mini-prices"><a href="https://buy.polar.sh/polar_cl_ArvehFjvwb6djFsmeDeSnufWlCvgUG7U4QKmS0lIoXK" rel="noopener"><span class="muted small">Pro yearly</span><b>$39/yr</b><span class="small">cancel any time</span></a><a href="https://buy.polar.sh/polar_cl_iGiSmbrw7D8XfDm1Qk5XyQLQYBIq0Ztnyi4wv25eq7l" rel="noopener"><span class="muted small">Pro lifetime · best value</span><b>$79 once</b><span class="small">no renewal</span></a></div>
+  <p class="small">Already have a key? <a href="#license" data-open-license>Enter it here</a>.</p>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
