@@ -99,6 +99,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 <nav aria-label="ページ内の移動">
   <ul class="chips">
     <li><a href="#start">はじめかた</a></li>
+    <li><a href="#sell">出品者向け：パズル本メーカー <span class="badge-new">新着</span></a></li>
     <li><a href="#tax">税金・くらしのノート</a></li>
     <li><a href="#life">くらし・仕事の道具</a></li>
     <li><a href="#dev">開発者向けの道具 <span class="badge-new">新着2本・更新2本</span></a></li>
@@ -115,6 +116,27 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <li><strong>開く</strong>出てきたフォルダの中の、道具の名前が付いた <code>.html</code> のファイル（例：申告ノート.html）をダブルクリックします。ブラウザ（Edge・Chrome・Firefox・Safari など、ホームページを見るソフト）で開きます。</li>
   </ol>
   <p class="note">配布して間もないファイルでは、Windows の警告（「Windows によって PC が保護されました」）が出ることがあります。そのときは「詳細情報」を押し、出てきた「実行」を押すと開けます。道具ごとのちがいは、それぞれの説明ページ（README＝使い方の説明書）に書いてあります。</p>
+</section>
+
+<section id="sell" aria-labelledby="sell-h">
+  <h2 id="sell-h">出品者向け：パズル本メーカー</h2>
+  <p class="lead">Amazon KDP（Amazon で本を出版できるサービス）や Etsy、TpT（先生向けの教材を売り買いするサイト）で、パズル本や教材を売る人向けの道具です。画面は英語です。</p>
+  <div class="grid">
+
+    <article class="card">
+      <h3>PuzzleCrate <span class="repo">印刷用のパズル本をオフラインで作る</span></h3>
+      <p>数独・ワードサーチ・迷路・暗号パズル・単語の並べ替えの本を、解答ページ付きで、KDP の余白のルールに合った PDF にします。数独は答えが1つだけになることをプログラムで確かめ、余白からはみ出したページは画面で知らせます。ブラウザの中だけで動くので、作った本がどこかへ送られることはありません。</p>
+      <p class="who"><b>こんな人に：</b>KDP でパズル本を出したい人、TpT や Etsy で印刷用の教材を売りたい人。</p>
+      <p class="open">はじめかた：①「無料で試す」を押す ② 作りたい本（例：Large Print Sudoku Book）を選ぶ ③ 余白チェックが緑になったら PDF を保存（無料版は、パズルの種類ごとに見本を1ページずつ保存できます）。</p>
+      <p class="open"><b>料金：</b>無料版があります。1冊まるごとの書き出しと商用ライセンスは、買い切りの Standard（49ドル）と Studio（79ドル）で、販売開始の準備をしています。月額料金はかかりません。</p>
+      <div class="actions">
+        <a class="btn" href="https://proofgauge.github.io/puzzlecrate/">無料で試す</a>
+        <a class="btn sub" href="https://github.com/proofgauge/puzzlecrate">説明ページ</a>
+        <span class="ver">v1.0.0</span>
+      </div>
+    </article>
+
+  </div>
 </section>
 
 <section id="tax" aria-labelledby="tax-h">
@@ -428,6 +450,14 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
 
 
+    <h3 id="en-puzzlecrate">New for KDP, Etsy &amp; TpT sellers: PuzzleCrate</h3>
+    <p><strong>What it does:</strong> PuzzleCrate makes print-ready puzzle books (Sudoku, Word Search, Mazes, Cryptograms and Word Scrambles) with answer keys and KDP-correct margins, offline in your browser. Every Sudoku is solver-checked for exactly one solution, every page is checked against the KDP margins, and nothing is uploaded.</p>
+    <p><strong>Pricing:</strong> the free version runs on the website. Full-book export and a commercial license come with the one-time Standard ($49) and Studio ($79) editions, with checkout opening soon. PuzzleCrate is our first paid product and is not MIT licensed; the developer tools below stay free and MIT.</p>
+    <p>
+      <a class="btn" href="https://proofgauge.github.io/puzzlecrate/">Try PuzzleCrate free</a>
+      &nbsp; <a href="https://github.com/proofgauge/puzzlecrate">Project page</a>
+    </p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
     <h3 id="en-quick">At a glance: 9 tools, pick by problem</h3>
     <div class="tablewrap">
     <table class="qtable">
