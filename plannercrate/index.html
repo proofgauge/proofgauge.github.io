@@ -170,6 +170,16 @@ select:disabled{opacity:.55}
 }
 @media (prefers-reduced-motion:reduce){.sticky-buy{transition:none}}
 </style>
+<style id="lp-pain">
+.pain{max-width:1180px;margin:0 auto;padding:10px clamp(16px,5vw,72px) 46px}
+.pain h2{font:400 clamp(26px,3vw,36px)/1.15 "DM Serif Display",serif;margin:0 0 22px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain-grid>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.pain-grid h3{font:400 20px/1.25 "DM Serif Display",serif;margin:0 0 6px}
+.pain-grid p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+@media (max-width:900px){.pain-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.topbar .btn-sm{font-size:12.5px;padding:7px 12px;line-height:1.2}}
+</style>
 </head>
 <body>
 <div class="offer-bar offer-only" role="note"><b>Launch offer:</b> 30% off Standard and Studio, applied automatically at checkout (code <code>LAUNCH30</code>). Ends 31 Dec 2026, 23:59 JST.</div>
@@ -182,13 +192,22 @@ select:disabled{opacity:.55}
 <main id="top">
 <section class="hero free-only">
   <div class="hero-copy">
-    <p class="kicker">For Etsy sellers &amp; planner lovers</p>
-    <h1>Beautiful hyperlinked planners, <em>made in one click.</em></h1>
-    <p class="lead">Pick a style, tap through a live preview, and download a GoodNotes &amp; Notability-ready PDF with every tab, date and week linked — and every link checked before you save.</p>
+    <p class="kicker">For Etsy planner sellers</p>
+    <h1>Planner too heavy for Canva? <em>Build hundreds of linked pages in one click.</em></h1>
+    <p class="lead">Big planners in Canva get heavy and slow, and one wrong link means tapping through hundreds of pages by hand. PlannerCrate builds the whole hyperlinked PDF for you and <strong>checks every link before you save</strong>: a full 2027 planner with daily pages is 445 pages and 9,611 links, all verified.</p>
     <div class="hero-cta"><a class="btn btn-primary" href="#app">Make my free January planner</a><a class="btn btn-ghost" href="#pricing"><span>See full-year plans · from <span class="offer-only">$20.30</span><span class="regular-only">$29</span></span></a></div>
-    <ul class="trust"><li>Free sample, no watermark</li><li>No account · works offline</li><li>One-time price, commercial license</li></ul>
+    <ul class="trust"><li>Every link checked</li><li>Free January sample, no watermark</li><li>One-time price · works offline</li></ul>
   </div>
   <div class="hero-visual"><div class="device device-hero"><div id="heroShot" class="device-screen"></div></div><div class="hero-chip" id="heroChip">Live link audit · 0 broken</div></div>
+</section>
+
+<section class="pain free-only" aria-labelledby="painH">
+  <h2 id="painH" class="center">Stop linking pages by hand</h2>
+  <div class="pain-grid">
+    <div><h3>Hundreds of pages, built for you</h3><p>Year, months, weeks, days, trackers and notes are generated together. A full year with daily pages built in seconds on a laptop in our tests.</p></div>
+    <div><h3>Every link checked</h3><p>PlannerCrate re-reads the finished PDF and checks that every link opens a real page and every tap area is at least 40 pt, about a fingertip. The badge shows the result.</p></div>
+    <div><h3>Change one thing, rebuild it all</h3><p>New color, week start or year? Every page and link is rebuilt and re-checked automatically. No re-linking.</p></div>
+  </div>
 </section>
 
 <section id="app" class="app">
