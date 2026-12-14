@@ -237,6 +237,7 @@ function init() {
   new ResizeObserver(resize).observe(cv);
   syncControls(); lic.status().then(st => { setTier(st); if (st.note && lic.REASONS[st.note]) toast(lic.REASONS[st.note], true); });
   if (new URLSearchParams(location.search).has("purchased")) { $("#license").scrollIntoView(); $("#licKey").focus(); toast("Thanks for your purchase! Paste the license key from your receipt email below."); }
+  { const q = new URLSearchParams(location.search), cr = (q.get("craft") || "").replace(/[^a-z]/g, ""), cb = cr && document.querySelector('[data-craft="' + cr + '"]'); if (cb) { cb.click(); if (cr === "crochet" && q.get("style") === "c2c") { S.style = 1; syncControls(); build(); } } } // deep link from guides: ?craft=knit|crochet|beads|embroidery|cross (&style=c2c)
   window.picotine = { state: S }; // for automated tests
 }
 init();
