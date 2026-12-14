@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Budget Spreadsheet for Excel &amp; Google Sheets: Paste Your Bank CSV, It Sorts Itself | proofgauge</title>
+<meta name="description" content="A 2027 budget spreadsheet for Excel and Google Sheets. Paste rows from your bank and each one is sorted into a category. Plan vs. actual every month, year overview, debt snowball/avalanche planner and savings goals. Free January–March sample; Simple $9, Complete $19, one-time.">
+<link rel="canonical" href="https://proofgauge.github.io/budget-2027/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="proofgauge">
+<meta property="og:title" content="2027 Budget Spreadsheet: Paste &amp; Sort (Excel + Google Sheets)">
+<meta property="og:description" content="Paste your bank rows; each one sorts into a category. Plan vs. actual, debt payoff, savings goals. Free Jan–Mar sample.">
+<meta property="og:url" content="https://proofgauge.github.io/budget-2027/">
+<meta property="og:image" content="https://proofgauge.github.io/budget-2027/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://proofgauge.github.io/budget-2027/img/og.jpg">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='4' width='32' height='32' rx='8' fill='%230e8a63'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"2027 Budget Spreadsheet: Paste & Sort","brand":{"@type":"Brand","name":"proofgauge"},"description":"Budget spreadsheet for Excel, Google Sheets and LibreOffice Calc. Paste bank rows and they are sorted into categories by keyword rules; plan vs. actual by month; debt payoff and savings goals.","image":"https://proofgauge.github.io/budget-2027/img/hero.jpg","offers":[{"@type":"Offer","name":"Simple edition","price":"9.00","priceCurrency":"USD","url":"https://proofgauge.github.io/budget-2027/#pricing","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Complete edition","price":"19.00","priceCurrency":"USD","url":"https://proofgauge.github.io/budget-2027/#pricing","availability":"https://schema.org/InStock"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload the .xlsx to Google Drive and choose File > Save as Google Sheets. We checked every tab's results in Google Sheets and LibreOffice Calc against a test file."}},{"@type":"Question","name":"Do I need to connect my bank?","acceptedAnswer":{"@type":"Answer","text":"No. You download a CSV from online banking (or type rows) and paste them in. Nothing connects to your bank and nothing is uploaded anywhere by the spreadsheet."}},{"@type":"Question","name":"Is it a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. You pay once and keep the file."}}]}</script>
+<style>
+:root{--ink:#0f1c2e;--muted:#4f5d70;--line:#dde3ea;--bg:#f5f7fa;--card:#fff;--brand:#123a63;--acc:#0e8a63;--acc-d:#0b6e4f;--acc-l:#e6f5ef;--amber-l:#fff8e1;--shadow:0 24px 50px -30px rgba(18,58,99,.45);--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc-d)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.015em;color:var(--brand)}
+h1{font-size:clamp(2.1rem,4.8vw,3.3rem);margin:.15em 0 .3em}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 .5em}
+h3{font-size:1.2rem;margin:1em 0 .35em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{font-weight:800;text-decoration:none;color:var(--brand)}
+.nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-size:.95rem}
+.hero{padding:46px 0 26px}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--acc);font-size:.85rem;margin:0}
+.lead{font-size:1.2rem;color:var(--muted);max-width:760px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;box-shadow:0 10px 22px -12px rgba(14,138,99,.8)}
+.btn:hover{background:var(--acc-d);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand);box-shadow:none}
+.fine{font-size:.9rem;color:var(--muted)}
+.heroimg{margin-top:26px;border-radius:var(--r);box-shadow:var(--shadow);width:100%;height:auto;display:block;border:1px solid var(--line)}
+.block{padding:48px 0}.block.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.step b.n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;align-items:center;justify-content:center;margin-right:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figcaption{font-size:.95rem;color:var(--muted);margin-top:10px}figcaption b{color:var(--ink)}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--acc);box-shadow:var(--shadow)}
+.price{font-size:2.3rem;font-weight:800;color:var(--brand);margin:.1em 0}
+.plan ul{padding-left:1.1em;margin:.5em 0 1em}.plan .btn{margin-top:auto;text-align:center}
+.badge{display:inline-block;background:var(--acc-l);color:var(--acc-d);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:.97rem}.cmp th{background:var(--brand);color:#fff}
+.cmp td.y{color:var(--acc-d);font-weight:700}.cmp td.n{color:#98a2b3}
+.callout{background:var(--acc-l);border:1px solid #bfe5d5;border-radius:var(--r);padding:22px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+.disclaimer{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;font-size:.95rem;color:var(--muted)}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.92rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.thanks{display:none;background:var(--acc-l);border:1px solid #bfe5d5;border-radius:12px;padding:14px 18px;margin-top:16px}
+@media (max-width:820px){.steps,.tabs,.pricing{grid-template-columns:1fr}.nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">proofgauge</a><nav class="nav"><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+ <p class="eyebrow">2027 budget spreadsheet · Excel · Google Sheets · LibreOffice</p>
+ <h1>Paste your bank rows.<br>They sort themselves.</h1>
+ <p class="lead">A budget for 2027 that does the boring part for you. Paste transactions from your bank, and each row gets a category (KROGER → Groceries, NETFLIX → Subscriptions). Then see plan vs. actual for every month, and what is left.</p>
+ <div class="cta"><a class="btn" href="https://buy.polar.sh/polar_cl_AdcMuke2NgnvyZlPKs3NPHJMvpGqfzHudGB711AH7oB">Get the Complete edition: $19</a><a class="btn ghost" href="2027-budget-spreadsheet-free-sample.xlsx" download>Free January–March sample (.xlsx)</a></div>
+ <p class="fine">One-time payment, no subscription · secure checkout by Polar · download right after paying · code <b>LAUNCH30</b> takes 30% off until Dec 31</p>
+ <div class="thanks" id="thanks"><b>Thank you!</b> Your download link is on the Polar receipt page and in your email. Open the ZIP, then the .xlsx, and start with the "Start Here" tab.</div>
+ <img class="heroimg" src="img/hero.jpg" width="1600" height="1000" alt="The Transactions tab with pasted bank rows sorted into categories, and the Month tab showing plan vs. actual (sample data)">
+</div></section>
+
+<section class="block alt" id="how"><div class="wrap">
+ <h2>Start in 3 steps</h2>
+ <div class="steps">
+  <div class="step"><h3><b class="n">1</b>Set your plan</h3><p>On the Setup tab, type how much you plan to earn and spend in a month next to each category. 26 common categories are ready; rename or add your own.</p></div>
+  <div class="step"><h3><b class="n">2</b>Paste or type rows</h3><p>Download a CSV (a simple table file) from online banking, and paste the date, description and amount. Each row is sorted by keyword rules. Pick a category by hand to override any row.</p></div>
+  <div class="step"><h3><b class="n">3</b>See what is left</h3><p>Choose a month on the Month tab: plan, actual and what is left for every category, with a bar for each. The Year tab adds up all 12 months.</p></div>
+ </div>
+ <p class="fine" style="margin-top:14px">Yellow cells are where you type; white cells work by themselves. No macros, add-ons or sign-ups.</p>
+</div></section>
+
+<section class="block" id="inside"><div class="wrap">
+ <h2>What's inside (Complete edition)</h2>
+ <div class="tabs">
+  <figure><img src="img/shot-transactions.jpg" loading="lazy" alt="Transactions tab with categories filled in by rules"><figcaption><b>Transactions.</b> Up to 2,000 rows. Works with one Amount column (+ in, − out) or separate Money out / Money in columns. Amounts pasted as text like "$1,089.00" are read too. Rows no rule matches are marked <i>Uncategorized</i> in red so nothing slips through.</figcaption></figure>
+  <figure><img src="img/shot-month.jpg" loading="lazy" alt="Month tab: plan vs actual per category"><figcaption><b>Month.</b> Pick a month: money in, spent, saved + debt paid, and left over at the top; then plan, actual, left and a progress bar for every category.</figcaption></figure>
+  <figure><img src="img/shot-year.jpg" loading="lazy" alt="Year tab with monthly totals"><figcaption><b>Year.</b> Every category by month, monthly totals and a chart of money in vs. spent.</figcaption></figure>
+  <figure><img src="img/shot-debt.jpg" loading="lazy" alt="Debt Payoff tab"><figcaption><b>Debt Payoff.</b> Up to 10 debts. Choose <i>Snowball</i> (smallest balance first) or <i>Avalanche</i> (highest interest rate first) and an extra monthly amount; see each payoff month, your debt-free month and the total interest.</figcaption></figure>
+  <figure><img src="img/shot-rules.jpg" loading="lazy" alt="Rules tab with keywords and categories"><figcaption><b>Rules.</b> 104 ready-made keywords for common US and UK stores, bills and paychecks. Add your own (up to 300). Capitals don't matter; the lower rule wins when two match.</figcaption></figure>
+  <figure><img src="img/shot-savings.jpg" loading="lazy" alt="Savings Goals tab"><figcaption><b>Savings Goals.</b> Target, saved so far and a date; it tells you how much to save each month.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="block alt" id="pricing"><div class="wrap">
+ <h2>Pick your edition</h2>
+ <div class="pricing">
+  <div class="plan"><span class="badge">Free</span><h3>January–March sample</h3><div class="price">$0</div><ul><li>Setup, Spending, Month and Year tabs</li><li>3 months, 300 rows</li><li>Type rows yourself</li></ul><a class="btn ghost" href="2027-budget-spreadsheet-free-sample.xlsx" download>Download the sample</a></div>
+  <div class="plan"><span class="badge">For beginners</span><h3>Simple edition</h3><div class="price">$9</div><ul><li>All 12 months, 2,000 rows</li><li>Plan vs. actual per month, year overview + chart</li><li>Type each row and pick a category</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_QSFjDUHIHIeXYl9te9D8RZ5k4EPWQ8KeJKPcR2EJVax">Buy Simple: $9</a></div>
+  <div class="plan best"><span class="badge">Best for bank CSVs</span><h3>Complete edition</h3><div class="price">$19</div><ul><li>Everything in Simple</li><li><b>Paste bank rows: they sort themselves</b> (104 editable rules)</li><li>Debt Payoff: snowball or avalanche</li><li>Savings Goals</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_AdcMuke2NgnvyZlPKs3NPHJMvpGqfzHudGB711AH7oB">Buy Complete: $19</a></div>
+ </div>
+ <p class="fine" style="margin-top:12px">Prices in US dollars; amounts inside the spreadsheet work in any currency. Code LAUNCH30 = 30% off until Dec 31, 2026.</p>
+ <h3 style="margin-top:28px">Spreadsheet vs. a budgeting app</h3>
+ <table class="cmp"><tr><th></th><th>This spreadsheet</th><th>Typical budgeting app</th></tr>
+ <tr><td>Price</td><td class="y">Pay once</td><td>Often a monthly or yearly subscription</td></tr>
+ <tr><td>Bank login</td><td class="y">Not needed: you paste a CSV</td><td>Usually connects to your bank</td></tr>
+ <tr><td>Where your data lives</td><td class="y">In your own file</td><td>On the app's servers</td></tr>
+ <tr><td>Change anything</td><td class="y">Yes: categories, rules, plans</td><td>Within the app's options</td></tr>
+ <tr><td>Automatic bank sync</td><td class="n">No (paste once a week or month)</td><td>Usually yes</td></tr>
+ </table>
+</div></section>
+
+<section class="block"><div class="wrap">
+ <div class="callout"><p class="eyebrow">Only have PDF statements?</p><h2 style="margin:.15em 0 .3em">Turn them into CSV with StatementProof</h2><p>Some banks give you statements only as PDFs. <a href="/statementproof/">StatementProof</a> converts bank statement PDFs to CSV in your browser (free up to 3 pages) and checks the rows against the statement's balances. Paste the result into the Transactions tab.</p></div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+ <h2>How we checked it</h2>
+ <p>We built a test file with 18 bank rows, including text amounts ("-$1,089.00"), separate Money out / Money in columns, a manual override, a transfer to ignore, a row no rule matches and a row from the previous year. We opened it in <b>Google Sheets</b> and in <b>LibreOffice Calc</b> and compared every category, the month totals and the year totals with a separate calculation: all matched. The Debt Payoff results (months, debt-free date and total interest) matched a separate month-by-month calculation to the cent. The file uses standard Excel functions and no macros.</p>
+</div></section>
+
+<section class="block" id="faq"><div class="wrap">
+ <h2>Questions</h2>
+ <details><summary>Does it work in Google Sheets?</summary><p>Yes. Go to drive.google.com → New → File upload, open the file, then File → Save as Google Sheets. We checked the results in Google Sheets and LibreOffice Calc.</p></details>
+ <details><summary>Does it work in Excel?</summary><p>It is an ordinary .xlsx with standard Excel functions and no macros, so double-click to open it. (Our own checks were done in Google Sheets and LibreOffice Calc.)</p></details>
+ <details><summary>What about Apple Numbers?</summary><p>We have not tested Numbers. On a Mac or iPad, Google Sheets (free) is the safe choice.</p></details>
+ <details><summary>Do I need to connect my bank?</summary><p>No. You download a CSV from online banking, or type rows, and paste them in. The spreadsheet does not connect to anything.</p></details>
+ <details><summary>My bank's CSV has "Debit" and "Credit" columns.</summary><p>Paste them into Money out and Money in. Money out can be positive or negative; it is always counted as money out.</p></details>
+ <details><summary>A row went to the wrong category.</summary><p>Pick the right category in that row's "Category (pick to override)" cell. To fix it for good, add a rule on the Rules tab: a word from the description and the category. Lower rules win, so add it at the bottom.</p></details>
+ <details><summary>Can I use it for 2028?</summary><p>Yes: change the year on the Setup tab and paste the new year's rows.</p></details>
+ <details><summary>What if something is wrong with my file?</summary><p>Please try the free sample first so you know how it works. If your file is broken or not as described, email proofgauge@gmail.com within 14 days and we will fix it or refund you.</p></details>
+ <details><summary>How do I pay and download?</summary><p>Checkout is handled by Polar. You get the ZIP download right after paying. One-time payment, not a subscription.</p></details>
+</div></section>
+
+<section class="block"><div class="wrap">
+ <div class="disclaimer" id="disclaimer"><h2>Disclaimer</h2><p>Provided as-is, without warranty. It is a planning aid, not financial, tax or legal advice. The formulas are tested, but nothing is absolute: spreadsheet software and bank file formats change. Please check important numbers yourself. The author accepts no liability for any loss, damage or claim arising from its use.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <span>© 2026 proofgauge · Questions: <a href="mailto:proofgauge@gmail.com">proofgauge@gmail.com</a></span>
+ <span><a href="/statementproof/">StatementProof</a> · <a href="/interiors/">Printable puzzle books</a> · <a href="/picotine/">Picotine</a> · <a href="/">proofgauge</a></span>
+</div></footer>
+<script>if(/[?&]thanks=1/.test(location.search)){document.getElementById('thanks').style.display='block'}</script>
+</body>
+</html>
