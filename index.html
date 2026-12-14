@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="Jq-A-j0Uw7igDuKtbfRs1E2qPsautJRHvNk5FclSj7U" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具9本（pool-gauge・ext-gauge・done-gauge・trust-gate・paste-safe など）。どれも無料です。">
+<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具10本（call-gauge・pool-gauge・ext-gauge・done-gauge・trust-gate・paste-safe など）。どれも無料です。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>proofgauge の無料ツール</title>
@@ -315,12 +315,13 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 
 <section id="dev" aria-labelledby="dev-h">
   <h2 id="dev-h">開発者向けの道具</h2>
-  <p class="lead">AI を使って開発する人向けの道具が9本あります。AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」「トークン（AI が文章を数える単位）が急に増えたのはなぜか」「入れている拡張機能は大丈夫か」などに、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。プログラミングが初めての人でも、下の表から困りごとで選べます。</p>
-  <h3 id="ja-quick" style="margin:22px 0 0;font-size:19px">困りごとで選ぶ（9本）</h3>
+  <p class="lead">AI を使って開発する人向けの道具が10本あります。AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」「トークン（AI が文章を数える単位）が急に増えたのはなぜか」「入れている拡張機能は大丈夫か」「Grok API のコードが古くなっていないか」などに、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。プログラミングが初めての人でも、下の表から困りごとで選べます。</p>
+  <h3 id="ja-quick" style="margin:22px 0 0;font-size:19px">困りごとで選ぶ（10本）</h3>
   <div class="tablewrap">
   <table class="qtable">
     <thead><tr><th scope="col">こんなとき</th><th scope="col">使う道具</th><th scope="col">まず試す</th></tr></thead>
     <tbody>
+      <tr><td>Grok API を使ったコードが、今も思ったとおりに動いて料金も想定どおりか確かめたい</td><th scope="row"><a href="#ja-call-gauge">call-gauge</a> <span class="badge-new">新着</span></th><td><code>npm start</code> →「1」でデモ</td></tr>
       <tr><td>Grok Build のトークンが急に増えた。どこで使われたのか知りたい</td><th scope="row"><a href="#ja-pool-gauge">pool-gauge</a> <span class="badge-new">新着</span></th><td><code>npm start</code> →「デモ」を選ぶ</td></tr>
       <tr><td>入れている拡張機能が何をできるのか、前回から変わっていないか知りたい</td><th scope="row"><a href="#ja-ext-gauge">ext-gauge</a> <span class="badge-new">新着</span></th><td><strong>ext-gauge.html</strong> を開いて「▶ サンプルを試す」（インストール不要）</td></tr>
       <tr><td>AI が「テストは通りました」と言った。本当に動かしたのか知りたい</td><th scope="row"><a href="#ja-done-gauge">done-gauge</a></th><td><code>npm start</code> →「デモ」（約5秒）</td></tr>
@@ -335,6 +336,21 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
   </div>
   <p class="note">「<code>npm start</code>」と書いてある道具は、Node.js（こうした道具を動かす無料のソフト）を入れて使います。HTML のファイルを開く道具は、ダブルクリックするだけで動きます。</p>
   <div class="grid">
+
+    <article class="card" id="ja-call-gauge">
+      <span class="tag">新着（2026-12-15 公開）</span>
+      <h3>call-gauge <span class="repo">Grok API のコードは今も動く？料金は想定どおり？</span></h3>
+      <p>xAI の Grok API は、モデルの引退やパラメータの変更が続いています。call-gauge はあなたのプロジェクトのコードを読み、xAI API の呼び出しのうち「いつの間にか変わったもの」を見つけます。引退したモデル名（エラーにはならず、別のモデルが別の料金で答えている）、廃止された Live Search（<code>search_parameters</code>。今はエラーになります）、Grok がエラー（HTTP 400）で拒否するパラメータ、上限（<code>max_turns</code>）なしで動くサーバー側の Web 検索・X 検索、コードに直接書かれた API キーなどです。指摘ごとに理由・直し方・根拠となった xAI のページへのリンクを表示します。ファイルを読むだけで、通信はしません（自分のキーで使える最新のモデル一覧と照らす <code>--live</code> は任意）。</p>
+      <p class="who"><b>こんな人に：</b>以前 Grok を使ったアプリやスクリプトを作った人、xAI 対応のライブラリを保守している人、API で検索ツールを使っている人。</p>
+      <p class="open">はじめかた（初心者向けの案内モード。画面は英語）：① Node.js（20以上）を入れる ② 説明ページの緑の「Code」→「Download ZIP」で保存して展開 ③ そのフォルダでターミナル（文字で命令を打つ画面）を開き <code>npm start</code>。「1」でデモ、「2」で自分のフォルダを確かめられます。ほかの部品は使わないので <code>npm install</code> はいりません。開発者向けには、コマンド1行（<code>npx --yes github:proofgauge/call-gauge .</code>）、GitHub Action、JSON・Markdown・SARIF のレポートもあります。</p>
+      <p class="open"><b>確かめたこと：</b>テスト30件が CI の Ubuntu・Windows（Node.js 20・22・24）で合格し、GitHub Action としての実行も合格。macOS のジョブは GitHub 側の実行環境の混雑で実行されないまま取り消され、最新版ではまだ確認できていません（以前の実行で macOS が2回合格）。公開されている xAI のプロジェクト3つ（xAI 公式の Python SDK・公式クックブック・grok-cli）で動かし、指摘30件を1件ずつ読んで、誤った指摘は見つかりませんでした（SDK の型ヒントに残る引退モデルは、公開中の issue と同じ内容を独立に見つけています）。<b>できないこと：</b>文字を読む方式なので、別のファイルや変数で組み立てた呼び出しは見落とすことがあります。ルールは 2026-12-15 時点の xAI の資料にもとづきます。<code>--live</code> は作り物の応答でしか試しておらず、実際のキーではまだ動かしていません。使ったのは今のところ作者側だけです。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/call-gauge/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/call-gauge/blob/main/README.ja.md">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/call-gauge/blob/main/docs/rules.md">ルールと根拠</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
 
     <article class="card" id="ja-pool-gauge">
       <span class="tag">新着（2026-12-13 公開）</span>
@@ -524,11 +540,12 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <p><strong>Guides:</strong> <a href="/picotine/photo-to-cross-stitch-pattern/">Photo to cross stitch pattern</a> &middot; <a href="/picotine/needlepoint-pattern-from-photo/">Needlepoint pattern from a photo</a> &middot; <a href="/picotine/photo-to-crochet-graph/">Photo to crochet graph</a> &middot; <a href="/picotine/c2c-crochet-graph-from-photo/">C2C graph from a photo</a> &middot; <a href="/picotine/photo-to-knitting-chart/">Photo to knitting chart</a> &middot; <a href="/picotine/photo-to-perler-bead-pattern/">Photo to Perler bead pattern</a></p>
         <p><strong>Free seller guides:</strong> <a href="/puzzlecrate/book-bolt-alternative/">Book Bolt alternative (one-time)</a> · <a href="/puzzlecrate/kdp-margin-guide/">KDP margin &amp; gutter calculator</a> · <a href="/puzzlecrate/kdp-royalty-calculator/">KDP royalty calculator</a> · <a href="/puzzlecrate/kdp-spine-width-calculator/">KDP spine width calculator</a> · <a href="/puzzlecrate/how-to-make-a-sudoku-book-for-kdp/">Sudoku book guide</a> · <a href="/puzzlecrate/how-to-make-a-word-search-book-for-kdp/">Word search book guide</a> · <a href="/plannercrate/hyperlinked-planner-generator/">Hyperlinked planner generators compared</a> · <a href="/plannercrate/goodnotes-planner-size-guide/">GoodNotes planner size guide</a> · <a href="/plannercrate/how-to-make-a-hyperlinked-pdf-planner/">Hyperlinked planner how-to</a> · <a href="/plannercrate/remarkable-boox-planner-size-guide/">reMarkable &amp; BOOX size guide</a> · <a href="/plannercrate/etsy-listing-image-size-guide/">Etsy image checker</a> · <a href="/plannercrate/etsy-fee-calculator-digital-planners/">Etsy fee calculator</a></p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <h3 id="en-quick">At a glance: 9 tools, pick by problem</h3>
+    <h3 id="en-quick">At a glance: 10 tools, pick by problem</h3>
     <div class="tablewrap">
     <table class="qtable">
       <thead><tr><th scope="col">Tool</th><th scope="col">The problem it answers</th><th scope="col">Try it</th></tr></thead>
       <tbody>
+        <tr><th scope="row"><a href="#en-call-gauge">call-gauge</a> <span class="badge-new">New</span></th><td>“Does my Grok API code still work, and does it cost what I think?”</td><td>Guided demo: <code>npm start</code>, choose 1 (<code>npm run demo</code>)</td></tr>
         <tr><th scope="row"><a href="#en-pool-gauge">pool-gauge</a> <span class="badge-new">New</span></th><td>“Where did my Grok Build tokens go?”</td><td>Guided demo: <code>npm start</code>, choose the demo (<code>npm run demo</code>)</td></tr>
         <tr><th scope="row"><a href="#en-ext-gauge">ext-gauge</a> <span class="badge-new">New</span></th><td>“What can my installed editor and browser extensions do, and did any of them change since last time?”</td><td>Open <code>ext-gauge.html</code>, press “▶ Try sample” (nothing to install)</td></tr>
         <tr><th scope="row"><a href="#en-done-gauge">done-gauge</a></th><td>“My AI agent said the tests pass. Did it really run them?”</td><td>Guided demo in about 5 seconds (<code>npm run demo</code>)</td></tr>
@@ -541,7 +558,26 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
       </tbody>
     </table>
     </div>
-    <p class="note">All nine are free, MIT licensed and need no account or API key. done-gauge, trust-gate and paste-safe were published on 2026-12-12; pool-gauge and ext-gauge were published on 2026-12-13, and trust-gate and offline-proof were updated to v0.2.0 the same day. All of them have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
+    <p class="note">All ten are free, MIT licensed and need no account or API key (call-gauge has an optional live check that uses your own xAI key). done-gauge, trust-gate and paste-safe were published on 2026-12-12; pool-gauge and ext-gauge were published on 2026-12-13, and trust-gate and offline-proof were updated to v0.2.0 the same day; call-gauge was published on 2026-12-15. All of them have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h3 id="en-call-gauge">call-gauge: does your Grok API code still work, and what will it cost? <span class="badge-new">New</span></h3>
+    <p><strong>What it does:</strong> the xAI API keeps changing: models are retired, parameters stop being accepted, Live Search was removed. call-gauge reads your project and finds the xAI API calls that quietly changed under you: retired Grok model names that still answer but are served by a different model at a different price, Live Search (<code>search_parameters</code>, which now fails), parameters Grok rejects with HTTP 400, server-side web and X search with no <code>max_turns</code> cap on the agent loop (the loop xAI runs on its side, billing every tool call), and xAI API keys written into code. Each finding says why, how to fix it, and links to the xAI page it is based on. It only reads files; an optional <code>--live</code> check compares the model IDs in your code with the list your own key can use today.</p>
+    <p><strong>Who it is for:</strong> anyone who wrote a Grok app or script a while ago, maintainers of libraries with an xAI provider, and anyone using search tools through the API.</p>
+    <p><strong>Two ways to use it:</strong> beginners use the guided mode (<code>npm start</code>: try the demo or check a folder, then save a Markdown report); developers use <code>npx --yes github:proofgauge/call-gauge .</code>, the GitHub Action (findings appear as pull-request annotations), JSON or SARIF output and exit codes.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Install Node.js 20 or newer.</li>
+      <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it.</li>
+      <li>In a terminal in that folder run <code>npm start</code> (no <code>npm install</code> needed) and choose 1 for the demo.</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-15):</strong> 30 tests pass in CI on Ubuntu and Windows with Node.js 20, 22 and 24, and the job that runs the repository as a GitHub Action passes. The macOS job was cancelled without running because GitHub macOS runners were capacity-constrained, so macOS is not yet confirmed on the latest commit (two earlier macOS jobs ran and passed). We ran it on three public xAI projects (the official xAI Python SDK, the official cookbook and grok-cli) and read all 30 findings by hand: none was a false alarm. In the SDK it independently found the same retired model IDs as an open issue there. The <code>reasoning=</code> TypeError rule was checked with the OpenAI Python SDK 3.69.0.</p>
+    <p><strong>Known limits:</strong> it reads text, so calls built in another file or from variables can be missed. Rules are a snapshot of the xAI docs on 2026-12-15, each linked to its source. <code>--live</code> has been tested only against a mocked response, not with a real key. Only we have used it so far.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/call-gauge">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/call-gauge/blob/main/docs/rules.md">Rules and sources</a>
+      &nbsp; <a href="https://github.com/proofgauge/call-gauge/blob/main/reports/verification-2026-12-15.md">Verification notes</a>
+      &nbsp; <a href="https://github.com/proofgauge/call-gauge/actions">CI runs</a>
+    </p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
     <h3 id="en-pool-gauge">pool-gauge: where did your Grok Build tokens go? <span class="badge-new">New</span></h3>
     <p><strong>What it does:</strong> when Grok Build (xAI's AI coding agent that runs in a terminal) uses far more tokens (the units AI usage is counted in) than you expected, pool-gauge reads the session logs Grok Build leaves on your computer and shows, turn by turn, where the tokens went: the fixed part sent with every call, earlier conversation sent again and again, cache drops after a break (the cache reuses earlier input at a lower cost), files read again without changes, the same command retried, screenshots, and days with unusually high use. It also estimates <em>at which turn starting a fresh session would have saved the most</em>, with the formula shown. It runs offline and needs no API key.</p>
