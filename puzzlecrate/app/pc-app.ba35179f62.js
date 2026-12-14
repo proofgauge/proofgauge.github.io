@@ -595,6 +595,7 @@ __defs["layout/kdp-spec.js"] = function(module, exports, require){
 // Amazon KDP paperback interior rules (checked 2026-12-13 against KDP Help:
 // "Set Trim Size, Bleed, and Margins" and "Fix Paperback and Hardcover Formatting Issues").
 const IN = 72;
+// Page limits: KDP "Trim size specifications" table, black ink and white paper (checked 2026-12-14).
 const TRIMS = {
   '8.5x11': { w: 8.5, h: 11, label: '8.5 × 11 in (Large / Letter)', maxPages: 590 },
   '6x9': { w: 6, h: 9, label: '6 × 9 in (Standard paperback)', maxPages: 828 },
@@ -602,6 +603,16 @@ const TRIMS = {
   '7x10': { w: 7, h: 10, label: '7 × 10 in', maxPages: 828 },
   '8.5x8.5': { w: 8.5, h: 8.5, label: '8.5 × 8.5 in (Square)', maxPages: 590 },
   '5.5x8.5': { w: 5.5, h: 8.5, label: '5.5 × 8.5 in (Digest)', maxPages: 828 },
+  '5x8': { w: 5, h: 8, label: '5 × 8 in (Pocket)', maxPages: 828 },
+  '5.06x7.81': { w: 5.06, h: 7.81, label: '5.06 × 7.81 in', maxPages: 828 },
+  '5.25x8': { w: 5.25, h: 8, label: '5.25 × 8 in', maxPages: 828 },
+  '6.14x9.21': { w: 6.14, h: 9.21, label: '6.14 × 9.21 in', maxPages: 828 },
+  '6.69x9.61': { w: 6.69, h: 9.61, label: '6.69 × 9.61 in', maxPages: 828 },
+  '7.44x9.69': { w: 7.44, h: 9.69, label: '7.44 × 9.69 in', maxPages: 828 },
+  '7.5x9.25': { w: 7.5, h: 9.25, label: '7.5 × 9.25 in', maxPages: 828 },
+  '8.25x8.25': { w: 8.25, h: 8.25, label: '8.25 × 8.25 in (Square)', maxPages: 800 },
+  '8.25x6': { w: 8.25, h: 6, label: '8.25 × 6 in (Landscape)', maxPages: 800 },
+  '8.27x11.69': { w: 8.27, h: 11.69, label: '8.27 × 11.69 in (A4)', maxPages: 780 },
   'letter': { w: 8.5, h: 11, label: 'US Letter 8.5 × 11 in (TpT / Etsy printable)', maxPages: 9999, printable: true }
 };
 const MIN_PAGES = 24;
@@ -1409,7 +1420,7 @@ const CR = require('../puzzles/cryptogram.js');
 const SC = require('../puzzles/scramble.js');
 const { THEMES, QUOTES } = require('../puzzles/content.js');
 const { parseWordInput, normalizeWords } = require('../puzzles/words.js');
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const IN = 72;
 const MAX_PAGES = 200;
 
@@ -1578,6 +1589,15 @@ function conservativeArea(cfg) {
   return { w: (t.w - out - inside) * IN, h: (t.h - 2 * out) * IN };
 }
 
+/** Widest content area any page can have (smallest KDP gutter). */
+function widestArea(cfg) {
+  const t = KDP.TRIMS[cfg.trim];
+  const printable = cfg.layout === 'worksheet' || t.printable;
+  const out = Math.max(cfg.outerMargin, KDP.minOutside(cfg.bleed && !printable));
+  const inside = printable ? out : KDP.GUTTER_TABLE[0][1] + KDP.SAFETY_EXTRA_INSIDE;
+  return { w: (t.w - out - inside) * IN, h: (t.h - 2 * out) * IN };
+}
+
 // ---------- header ----------
 function headerLayout(cfg, f, w, title, subtitle, instructions) {
   const T = typo(cfg, w);
@@ -1688,10 +1708,14 @@ function* planSteps(input, f, opts) {
         const per = sec.type === 'sudoku' ? 6 : (area.w >= 5.5 * IN ? 4 : 2);
         for (let i = 0; i < ok.length; i += per) pages.push({ kind: 'solution', si, items: ok.slice(i, i + per).map((p) => p.index), per });
       } else {
+        // Text answer pages are drawn with the type size of the real page width, which can be wider than the
+        // conservative planning width; plan with the widest possible width so a page never overflows.
+        const wFont = widestArea(cfg).w;
+        const availW = area.h - headerLayout(cfg, f, wFont, solTitle, sec.label, '').height - T.footer;
         let cur = [], used = 0;
         for (const p of ok) {
-          const hgt = solutionBlockHeight(cfg, f, sec.type, p, area.w);
-          if (cur.length && used + hgt > avail) { pages.push({ kind: 'solution', si, items: cur }); cur = []; used = 0; }
+          const hgt = solutionBlockHeight(cfg, f, sec.type, p, area.w, wFont);
+          if (cur.length && used + hgt > Math.min(avail, availW)) { pages.push({ kind: 'solution', si, items: cur }); cur = []; used = 0; }
           cur.push(p.index); used += hgt;
         }
         if (cur.length) pages.push({ kind: 'solution', si, items: cur });
@@ -1716,8 +1740,8 @@ function* planSteps(input, f, opts) {
   return plan;
 }
 function cryptoCell(cfg, w) { return clamp(w / 19, 17, 30) * (cfg.largePrint ? 1.18 : 1); }
-function solutionBlockHeight(cfg, f, type, p, w) {
-  const T = typo(cfg, w);
+function solutionBlockHeight(cfg, f, type, p, w, wFont) {
+  const T = typo(cfg, Math.max(w, wFont || 0));
   if (type === 'cryptogram') return T.body * 1.6 + wrapText(f.regular, p.data.plaintext, T.body, w).length * T.body * 1.35 + T.body * 0.8;
   const cols = w >= 5.5 * IN ? 3 : 2;
   return T.body * 1.6 + Math.ceil(p.data.items.length / cols) * T.body * 1.4 + T.body * 0.8;
@@ -2319,6 +2343,127 @@ function guideSvg(spec) {
 module.exports = { spineInk, coverSpec, renderCover, guideSvg, autoBullets, PAPER, THEMES, TEMPLATES, SPINE_TEXT_MIN_PAGES, SPINE_EDGE, BARCODE, TRIAL_NOTE, evenPages };
 
 };
+__defs["layout/listing.js"] = function(module, exports, require){
+'use strict';
+// Store listing images (Etsy, TpT, Pinterest, Amazon A+): pure layout data that the browser paints on a canvas.
+// Every picture is made only from the book's real pages and cover. Nothing is shown that is not in the book.
+const KDP = require('./kdp-spec.js');
+
+const SIZES = [
+  { key: 'etsy', file: '01-etsy-listing-2700x2025.jpg', w: 2700, h: 2025, label: 'Etsy listing photo', use: 'Etsy first photo. Etsy recommends at least 2000 px on each side.' },
+  { key: 'mockup', file: '02-cover-mockup-2000x2000.jpg', w: 2000, h: 2000, label: 'Cover mockup (square)', use: 'TpT thumbnail (TpT asks for at least 750 x 750 px), Etsy photo, social posts.' },
+  { key: 'inside', file: '03-look-inside-2000x2000.jpg', w: 2000, h: 2000, label: 'Look inside: 4 real pages', use: 'Shows buyers exactly what is inside.' },
+  { key: 'answers', file: '04-puzzle-and-answer-key-2000x2000.jpg', w: 2000, h: 2000, label: 'A puzzle and its answer key', use: 'Shows that answer keys are included.' },
+  { key: 'pin', file: '05-pinterest-pin-1000x1500.jpg', w: 1000, h: 1500, label: 'Pinterest pin (2:3)', use: 'Pinterest pins use a 2:3 portrait image.' },
+  { key: 'aplus', file: '06-amazon-a-plus-970x600.jpg', w: 970, h: 600, label: 'Amazon A+ banner', use: 'KDP A+ Content image header module (970 x 600).' }
+];
+const TYPE_NAME = { sudoku: ['Sudoku puzzle', 'Sudoku puzzles', 'Sudoku'], wordsearch: ['word search', 'word searches', 'Word Search'], maze: ['maze', 'mazes', 'Mazes'], cryptogram: ['cryptogram', 'cryptograms', 'Cryptograms'], scramble: ['word scramble', 'word scrambles', 'Word Scrambles'] };
+function fmtIn(v) { return String(Math.round(v * 100) / 100); }
+
+/** Which real pages to show: the first puzzle page of each section (then more puzzle pages), and the answer page of the first puzzle. */
+function pickPages(plan) {
+  const P = plan.pages, puzzles = [], seen = new Set();
+  P.forEach((p, i) => { if (p.kind === 'puzzle' && !seen.has(p.si)) { seen.add(p.si); puzzles.push(i); } });
+  for (let i = 0; i < P.length && puzzles.length < 4; i++) if (P[i].kind === 'puzzle' && puzzles.indexOf(i) < 0) puzzles.push(i);
+  const first = puzzles.length ? puzzles[0] : -1;
+  let solution = -1;
+  if (first >= 0) { const it = P[first].items[0], si = P[first].si; solution = P.findIndex((p) => p.kind === 'solution' && p.si === si && p.items.indexOf(it) >= 0); }
+  return { puzzles: puzzles.slice(0, 4), first, solution, title: P.findIndex((p) => p.kind === 'title') };
+}
+
+/** Short, true facts about the book for the captions. */
+function facts(plan) {
+  const secs = plan.cfg.sections || [];
+  const n = secs.reduce((a, s) => a + (s.count || 0), 0);
+  const types = []; for (const s of secs) if (types.indexOf(s.type) < 0) types.push(s.type);
+  const t = KDP.TRIMS[plan.cfg.trim] || { w: 8.5, h: 11 };
+  let headline;
+  if (types.length === 1) { const nm = TYPE_NAME[types[0]] || ['puzzle', 'puzzles']; headline = n + ' ' + (n === 1 ? nm[0] : nm[1]); }
+  else headline = n + ' puzzles: ' + types.map((x) => (TYPE_NAME[x] || [x, x, x])[2]).join(', ');
+  if (plan.cfg.largePrint) headline = 'Large print · ' + headline;
+  const hasKeys = plan.pages.some((p) => p.kind === 'solution');
+  const sub = [hasKeys ? 'Answer keys included' : null, fmtIn(t.w) + ' × ' + fmtIn(t.h) + ' in', plan.totalPages + ' pages'].filter(Boolean).join(' · ');
+  return { n, types, headline, sub, hasKeys, aspect: t.w / t.h };
+}
+
+function fit(bw, bh, a) { return bw / bh > a ? { w: bh * a, h: bh } : { w: bw, h: bw / a }; }
+function placed(src, cx, cy, bw, bh, a, extra) { const s = fit(bw, bh, a); return Object.assign({ t: 'img', src, x: cx - s.w / 2, y: cy - s.h / 2, w: s.w, h: s.h, shadow: true }, extra || {}); }
+
+/**
+ * Scenes for every listing image. opts: { theme: {bg, deep, accent, text, soft, paper}, hasCover, free }.
+ * Layers are drawn in order: rect, img (src {kind:'cover'} or {kind:'page', i}), text.
+ */
+function scenes(plan, opts) {
+  const th = opts.theme, f = facts(plan), pk = pickPages(plan), a = f.aspect;
+  const cover = opts.hasCover ? { kind: 'cover' } : { kind: 'page', i: pk.title >= 0 ? pk.title : 0 };
+  const pg = (k) => ({ kind: 'page', i: pk.puzzles.length ? pk.puzzles[k % pk.puzzles.length] : 0 });
+  const bg = th.paper || '#faf7f2';
+  const out = [];
+  const T = (s, x, y, size, o) => Object.assign({ t: 'text', s, x, y, size, color: th.deep, bold: false, align: 'center' }, o || {});
+  for (const S of SIZES) {
+    const W = S.w, H = S.h, L = [];
+    L.push({ t: 'rect', x: 0, y: 0, w: W, h: H, fill: bg });
+    if (S.key === 'etsy') {
+      L.push({ t: 'rect', x: 0, y: H - 330, w: W, h: 330, fill: th.bg });
+      L.push(placed(pg(1), 1930, 830, 1100, 1350, a, { rot: 5 }));
+      L.push(placed(pg(0), 1730, 860, 1100, 1350, a, { rot: -4 }));
+      L.push(placed(cover, 760, 850, 1150, 1480, a, { book: true }));
+      L.push(T(f.headline, W / 2, H - 205, 96, { bold: true, color: th.text, maxW: W - 240 }));
+      L.push(T(f.sub, W / 2, H - 95, 60, { color: th.accent, maxW: W - 240 }));
+    } else if (S.key === 'mockup') {
+      L.push({ t: 'rect', x: 0, y: H - 200, w: W, h: 200, fill: th.soft || '#eee' });
+      L.push(placed(pg(0), 1260, 900, 1000, 1350, a, { rot: 7 }));
+      L.push(placed(cover, 900, 880, 1250, 1500, a, { book: true }));
+      L.push(T(f.sub, W / 2, H - 82, 64, { maxW: W - 200 }));
+    } else if (S.key === 'inside') {
+      L.push({ t: 'rect', x: 0, y: 0, w: W, h: 250, fill: th.bg });
+      L.push(T('Look inside', W / 2, 125, 92, { bold: true, color: th.text }));
+      L.push(T(pk.puzzles.length > 1 ? 'Real pages from this book' : 'A real page from this book', W / 2, 205, 50, { color: th.accent }));
+      const cells = pk.puzzles.length >= 4 ? [[505, 700], [1495, 700], [505, 1535], [1495, 1535]] : pk.puzzles.length >= 2 ? [[520, 1120], [1480, 1120]] : [[1000, 1120]];
+      const bw = pk.puzzles.length >= 4 ? 930 : pk.puzzles.length >= 2 ? 900 : 1500, bh = pk.puzzles.length >= 4 ? 790 : 1600;
+      cells.forEach((c, k) => L.push(placed(pg(k), c[0], c[1], bw, bh, a)));
+    } else if (S.key === 'answers') {
+      const hasKey = pk.solution >= 0;
+      L.push({ t: 'rect', x: 0, y: 0, w: W, h: 250, fill: th.bg });
+      L.push(T(hasKey ? 'Every puzzle has an answer key' : 'Real pages from this book', W / 2, 125, 84, { bold: true, color: th.text, maxW: W - 160 }));
+      L.push(T(f.sub, W / 2, 205, 48, { color: th.accent, maxW: W - 160 }));
+      L.push(placed(pg(0), 520, 1080, 880, 1450, a));
+      L.push(placed(hasKey ? { kind: 'page', i: pk.solution } : pg(1), 1480, 1080, 880, 1450, a));
+      L.push(T('Puzzle', 520, 1900, 56, { bold: true }));
+      L.push(T(hasKey ? 'Answer key' : 'Another page', 1480, 1900, 56, { bold: true }));
+    } else if (S.key === 'pin') {
+      L.push({ t: 'rect', x: 0, y: 0, w: W, h: 330, fill: th.bg });
+      L.push(T(f.headline, W / 2, 150, 66, { bold: true, color: th.text, maxW: W - 110, lines: 2 }));
+      L.push(T(f.sub, W / 2, 285, 36, { color: th.accent, maxW: W - 110 }));
+      L.push(placed(pg(0), 660, 930, 600, 960, a, { rot: 6 }));
+      L.push(placed(cover, 455, 925, 800, 1060, a, { book: true }));
+    } else if (S.key === 'aplus') {
+      L.push({ t: 'rect', x: 0, y: 0, w: W, h: H, fill: th.bg });
+      L.push(T(f.headline, 56, 250, 44, { bold: true, color: th.text, align: 'left', maxW: 390, lines: 3 }));
+      L.push(T(f.sub, 56, 420, 25, { color: th.accent, align: 'left', maxW: 390, lines: 2 }));
+      L.push(placed(pg(1), 835, 300, 250, 430, a, { rot: 6 }));
+      L.push(placed(pg(0), 730, 305, 250, 430, a, { rot: -3 }));
+      L.push(placed(cover, 620, 300, 290, 470, a, { book: true }));
+    }
+    if (opts.free) L.push(T('PuzzleCrate Free trial: not licensed for sale', W - 24, H - 22, Math.max(16, Math.round(W / 90)), { align: 'right', color: '#b91c1c' }));
+    out.push(Object.assign({}, S, { layers: L }));
+  }
+  const fh = 2560, fw = Math.round(fh * a);
+  out.push({ key: 'front', file: '07-front-cover-' + fw + 'x' + fh + '.jpg', w: fw, h: fh, label: opts.hasCover ? 'Front cover alone' : 'Title page alone', use: 'Your website, ads and social posts.',
+    layers: [{ t: 'img', src: cover, x: 0, y: 0, w: fw, h: fh }].concat(opts.free ? [T('PuzzleCrate Free trial: not licensed for sale', fw - 24, fh - 24, 30, { align: 'right', color: '#b91c1c' })] : []) });
+  return out;
+}
+
+function readme(plan, list, free) {
+  const lines = ['Listing images for: ' + plan.cfg.title, '', 'Made from the real pages and cover of this book. Upload them where each line says.', ''];
+  for (const s of list) lines.push(s.file + '  (' + s.w + ' x ' + s.h + ' px)', '  ' + s.label + '. ' + s.use, '');
+  lines.push('Store rules and recommended sizes can change. Check each store\'s help pages before you upload.');
+  if (free) lines.push('', 'These come from the PuzzleCrate free version, so they carry a FREE TRIAL watermark and are not licensed for sale. Standard and Studio make them clean.');
+  return lines.join('\n') + '\n';
+}
+module.exports = { SIZES, pickPages, facts, scenes, readme };
+
+};
 __defs["render-svg.js"] = function(module, exports, require){
 'use strict';
 // Renders a PDFPage's drawing ops to SVG markup for the live preview (same geometry as the PDF).
@@ -2402,6 +2547,7 @@ const { pageToSvg } = require('../render-svg.js');
 const { makeZip } = require('../zip.js');
 const { THEMES } = require('../puzzles/content.js');
 const { parseWordInput, normalizeWords } = require('../puzzles/words.js');
+const LISTING = require('../layout/listing.js');
 
 const EDITION = window.PC_EDITION || 'free';
 const STORE = 'puzzlecrate.v1.' + EDITION;
@@ -2630,6 +2776,98 @@ async function downloadCover() {
   finally { state.busy = false; }
 }
 
+// ---------- store listing images (Etsy, TpT, Pinterest, Amazon A+) ----------
+function fontDefs() { return '<defs><style>@font-face{font-family:PCSans;src:url(data:font/ttf;base64,' + window.PC_FONTS.regular + ')}@font-face{font-family:PCSansBold;src:url(data:font/ttf;base64,' + window.PC_FONTS.bold + ')}</style></defs>'; }
+function svgImage(page, box, pxW, pxH) {
+  const b = box || { x: 0, y: 0, w: page.width, h: page.height };
+  let svg = pageToSvg(page, FAMILIES);
+  svg = svg.replace(/viewBox="[^"]*"/, 'viewBox="' + b.x + ' ' + b.y + ' ' + b.w + ' ' + b.h + '" width="' + Math.max(1, Math.round(pxW)) + '" height="' + Math.max(1, Math.round(pxH)) + '" preserveAspectRatio="none"');
+  const i = svg.indexOf('>') + 1;
+  svg = svg.slice(0, i) + fontDefs() + svg.slice(i);
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('A page could not be drawn.')); };
+    img.src = url;
+  });
+}
+function wrapWords(ctx, s, maxW) {
+  const words = String(s).split(' '), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function paintText(ctx, l) {
+  const fam = (l.bold ? 'PCSansBold' : 'PCSans') + ', Arial, sans-serif', maxW = l.maxW || 1e9, maxL = l.lines || 1;
+  let size = l.size, lines;
+  for (;;) { ctx.font = size + 'px ' + fam; lines = wrapWords(ctx, l.s, maxW); if ((lines.length <= maxL && lines.every((x) => ctx.measureText(x).width <= maxW)) || size <= 10) break; size = Math.max(10, Math.floor(size * 0.93)); }
+  ctx.fillStyle = l.color; ctx.textAlign = l.align || 'center'; ctx.textBaseline = 'middle';
+  const lh = size * 1.16, y0 = l.y - (lines.length - 1) * lh / 2;
+  lines.slice(0, maxL).forEach((s, k) => ctx.fillText(s, l.x, y0 + k * lh));
+}
+function paintImage(ctx, l, img) {
+  ctx.save();
+  ctx.translate(l.x + l.w / 2, l.y + l.h / 2);
+  if (l.rot) ctx.rotate(l.rot * Math.PI / 180);
+  const x = -l.w / 2, y = -l.h / 2, u = l.w / 100;
+  if (l.book) {
+    ctx.shadowColor = 'rgba(0,0,0,0.30)'; ctx.shadowBlur = 7 * u; ctx.shadowOffsetX = 1.2 * u; ctx.shadowOffsetY = 3.2 * u;
+    ctx.fillStyle = '#e9e4da'; ctx.fillRect(x + 1.6 * u, y + 1.2 * u, l.w, l.h);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x + 0.9 * u, y + 0.6 * u, l.w, l.h);
+    ctx.fillStyle = '#f4f1ea'; ctx.fillRect(x + 0.45 * u, y + 0.3 * u, l.w, l.h);
+  } else if (l.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.20)'; ctx.shadowBlur = 5 * u; ctx.shadowOffsetY = 2 * u; ctx.fillStyle = '#fff'; ctx.fillRect(x, y, l.w, l.h); ctx.shadowColor = 'transparent'; }
+  ctx.drawImage(img, x, y, l.w, l.h);
+  if (l.book) {
+    const g = ctx.createLinearGradient(x, 0, x + l.w * 0.075, 0);
+    g.addColorStop(0, 'rgba(0,0,0,0.30)'); g.addColorStop(0.28, 'rgba(255,255,255,0.20)'); g.addColorStop(0.55, 'rgba(0,0,0,0.08)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(x, y, l.w * 0.075, l.h);
+  } else if (l.shadow) { ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = Math.max(1, l.w / 700); ctx.strokeRect(x, y, l.w, l.h); }
+  ctx.restore();
+}
+async function makeListingImages() {
+  if (!state.plan || state.busy) return;
+  state.busy = true; $('listingBtn').disabled = true;
+  const pr = $('listingStatus');
+  try {
+    const plan = state.plan, free = EDITION === 'free';
+    pr.textContent = 'Drawing your listing images…';
+    const doc = free ? book.renderBook(plan, fontBytes, { watermark: true }).doc : state.doc;
+    const cov = plan.printable ? null : coverRender(free);
+    const hasCover = !!(cov && !cov.error && !cov.issues.some((i) => i.level === 'error'));
+    const theme = COVER.THEMES[coverCfg().theme] || COVER.THEMES.navy;
+    const list = LISTING.scenes(plan, { theme, hasCover, free });
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const top = slug(plan.cfg.title) + '-listing-images/';
+    const files = [], grid = $('listingPreview');
+    grid.querySelectorAll('img').forEach((im) => URL.revokeObjectURL(im.src));
+    grid.innerHTML = '';
+    for (const sc of list) {
+      const cv = document.createElement('canvas'); cv.width = sc.w; cv.height = sc.h;
+      const ctx = cv.getContext('2d');
+      for (const l of sc.layers) {
+        if (l.t === 'rect') { ctx.fillStyle = l.fill; ctx.fillRect(l.x, l.y, l.w, l.h); }
+        else if (l.t === 'text') paintText(ctx, l);
+        else {
+          const isCover = l.src.kind === 'cover';
+          const page = isCover ? cov.doc.pages[0] : doc.pages[l.src.i];
+          const box = isCover ? cov.spec.front : page.trimBox;
+          paintImage(ctx, l, await svgImage(page, box, l.w, l.h));
+        }
+      }
+      const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.9));
+      files.push({ name: top + sc.file, data: new Uint8Array(await blob.arrayBuffer()) });
+      grid.appendChild(el('figure', {}, [el('img', { src: URL.createObjectURL(blob), alt: sc.label, loading: 'lazy' }), el('figcaption', { text: sc.label + ' · ' + sc.w + ' × ' + sc.h })]));
+      pr.textContent = 'Drawing your listing images… ' + files.length + ' / ' + list.length;
+    }
+    files.push({ name: top + 'README.txt', data: LISTING.readme(plan, list, free).replace(/\n/g, '\r\n') });
+    saveBlob(makeZip(files), slug(plan.cfg.title) + '-listing-images' + (free ? '-free-trial-watermarked' : '') + '.zip', 'application/zip');
+    grid.hidden = false;
+    pr.textContent = 'Saved ' + list.length + ' images in one ZIP' + (free ? ', with a FREE TRIAL mark. Standard and Studio make them clean.' : '.') + (hasCover || plan.printable ? '' : ' Fix the cover first to use it in the pictures; the title page is used for now.');
+  } catch (e) { pr.textContent = 'Listing images failed: ' + e.message; }
+  finally { state.busy = false; $('listingBtn').disabled = !state.plan; }
+}
+
 // ---------- build & preview ----------
 async function rebuild() {
   if (!state.cfg) return;
@@ -2647,6 +2885,7 @@ async function rebuild() {
   drawPreview(); updateBadge(); drawCover();
   $('progress').textContent = '';
   $('downloadBtn').disabled = false;
+  $('listingBtn').disabled = false; $('listingWait').hidden = true;
 }
 function overlay(page) {
   const g = page.meta.geom; if (!g) return '';
@@ -2830,6 +3069,7 @@ function init() {
   document.addEventListener('keydown', (e) => { if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   $('downloadBtn').addEventListener('click', download);
   $('coverBtn').addEventListener('click', downloadCover);
+  $('listingBtn').addEventListener('click', makeListingImages);
   if (EDITION === 'free') $('coverLabel').textContent = 'Download cover PDF (free, watermarked)';
   $('cPaper').addEventListener('change', () => setCover({ paper: $('cPaper').value }));
   $('cBadge').addEventListener('change', () => setCover({ badge: $('cBadge').checked }));
