@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="Jq-A-j0Uw7igDuKtbfRs1E2qPsautJRHvNk5FclSj7U" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具10本（call-gauge・pool-gauge・ext-gauge・done-gauge・trust-gate・paste-safe など）。どれも無料です。">
+<meta name="description" content="proofgauge の無料ツール一覧。確定申告の準備や、家族が亡くなったときの手続きを手伝うノート、AI の作業を確かめる開発者向けの道具11本（template-gauge・call-gauge・pool-gauge・ext-gauge・done-gauge・trust-gate・paste-safe など）。どれも無料です。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>proofgauge の無料ツール</title>
@@ -315,12 +315,13 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
 
 <section id="dev" aria-labelledby="dev-h">
   <h2 id="dev-h">開発者向けの道具</h2>
-  <p class="lead">AI を使って開発する人向けの道具が10本あります。AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」「トークン（AI が文章を数える単位）が急に増えたのはなぜか」「入れている拡張機能は大丈夫か」「Grok API のコードが古くなっていないか」などに、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。プログラミングが初めての人でも、下の表から困りごとで選べます。</p>
-  <h3 id="ja-quick" style="margin:22px 0 0;font-size:19px">困りごとで選ぶ（10本）</h3>
+  <p class="lead">AI を使って開発する人向けの道具が11本あります。AI まわりでよくある困りごと「AI の言うことを信じてよいのか」「他人のプロジェクトを AI で開いて大丈夫か」「機密を AI に貼ってしまわないか」「トークン（AI が文章を数える単位）が急に増えたのはなぜか」「入れている拡張機能は大丈夫か」「Grok API のコードが古くなっていないか」「人の Grok Bot テンプレートを入れて大丈夫か」などに、それぞれ答える道具です。どれも結果を自分で確かめられるよう、テストと確認の記録を公開しています。プログラミングが初めての人でも、下の表から困りごとで選べます。</p>
+  <h3 id="ja-quick" style="margin:22px 0 0;font-size:19px">困りごとで選ぶ（11本）</h3>
   <div class="tablewrap">
   <table class="qtable">
     <thead><tr><th scope="col">こんなとき</th><th scope="col">使う道具</th><th scope="col">まず試す</th></tr></thead>
     <tbody>
+      <tr><td>Grok Bot のテンプレートを追加する前・公開する前に、勝手に送信する手順や隠れた文字、API キーが入っていないか確かめたい</td><th scope="row"><a href="#ja-template-gauge">template-gauge</a> <span class="badge-new">新着</span></th><td><code>npm start</code> →「1」でデモ</td></tr>
       <tr><td>Grok API を使ったコードが、今も思ったとおりに動いて料金も想定どおりか確かめたい</td><th scope="row"><a href="#ja-call-gauge">call-gauge</a> <span class="badge-new">新着</span></th><td><code>npm start</code> →「1」でデモ</td></tr>
       <tr><td>Grok Build のトークンが急に増えた。どこで使われたのか知りたい</td><th scope="row"><a href="#ja-pool-gauge">pool-gauge</a> <span class="badge-new">新着</span></th><td><code>npm start</code> →「デモ」を選ぶ</td></tr>
       <tr><td>入れている拡張機能が何をできるのか、前回から変わっていないか知りたい</td><th scope="row"><a href="#ja-ext-gauge">ext-gauge</a> <span class="badge-new">新着</span></th><td><strong>ext-gauge.html</strong> を開いて「▶ サンプルを試す」（インストール不要）</td></tr>
@@ -336,6 +337,21 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
   </div>
   <p class="note">「<code>npm start</code>」と書いてある道具は、Node.js（こうした道具を動かす無料のソフト）を入れて使います。HTML のファイルを開く道具は、ダブルクリックするだけで動きます。</p>
   <div class="grid">
+
+    <article class="card" id="ja-template-gauge">
+      <span class="tag">新着（2026-12-16 公開）</span>
+      <h3>template-gauge <span class="repo">その Grok Bot テンプレート、入れて大丈夫？</span></h3>
+      <p>Grok Bot のテンプレート（指示文・メモリー・スキル＝Bot が従う手順書・ルーティン＝定期実行・プラグイン＝連携アプリをまとめて共有できるもの）を、追加する前・公開する前に1行ずつ確かめます。見つけるのは、確認なしで送信・投稿・購入・支払い・削除する手順や承認をオフにする指示、目に見えない文字（隠れた文章は解読して表示）、API キーやパスワード（伏せ字で表示）、チャットにキーを貼らせる指示、外部にデータを送るリンクや短縮 URL、空のスキル、確認ルールのない「動けるプラグイン」などです。指摘ごとに理由・直し方・根拠のページを表示します。決まったルールで読むだけで、通信はしません。</p>
+      <p class="who"><b>こんな人に：</b>人が作ったテンプレートを使う前に中身を知りたい人、自分のテンプレートを公開・販売する前にキーや個人情報の残りを確かめたい人、テンプレートを GitHub で管理している人。</p>
+      <p class="open">はじめかた（初心者向けの案内モード。画面は英語）：① Node.js（20以上）を入れる ② 説明ページの緑の「Code」→「Download ZIP」で保存して展開 ③ そのフォルダでターミナル（文字で命令を打つ画面）を開き <code>npm start</code>。「1」でデモ、「2」でファイル、「3」で文章の貼り付けを確かめられます。<code>npm install</code> はいりません。開発者向けには、コマンド1行（<code>npx --yes github:proofgauge/template-gauge テンプレート.json</code>）、GitHub Action、JSON・Markdown・SARIF のレポートもあります。</p>
+      <p class="open"><b>確かめたこと：</b>テスト32件が CI の Ubuntu・Windows（Node.js 20・22・24）と macOS（20・22・24）で合格し、GitHub Action としての実行も合格。誤検知を減らすため、実際に使われている SKILL.md 約60件で動かしてルールを直しました。<b>できないこと：</b>文字を決まったルールで読む方式なので、見落としや誤検知はあり得ます。PASS は安全の保証ではありません。ほかの人が Grok Bot アプリから書き出したテンプレートではまだ試しておらず、使ったのは今のところ作者側だけです。複数ファイルの一括チェックや HTML レポートは有料の Pro 版（$15・買い切り）です。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/proofgauge/template-gauge/archive/refs/heads/main.zip">ダウンロード（ZIP）</a>
+        <a class="btn sub" href="https://github.com/proofgauge/template-gauge#日本語">日本語の説明</a>
+        <a class="btn sub" href="https://github.com/proofgauge/template-gauge/blob/main/docs/rules.md">ルールと根拠</a>
+        <span class="ver">v0.1.0</span>
+      </div>
+    </article>
 
     <article class="card" id="ja-call-gauge">
       <span class="tag">新着（2026-12-15 公開）</span>
@@ -540,11 +556,12 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
     <p><strong>Guides:</strong> <a href="/picotine/photo-to-cross-stitch-pattern/">Photo to cross stitch pattern</a> &middot; <a href="/picotine/needlepoint-pattern-from-photo/">Needlepoint pattern from a photo</a> &middot; <a href="/picotine/photo-to-crochet-graph/">Photo to crochet graph</a> &middot; <a href="/picotine/c2c-crochet-graph-from-photo/">C2C graph from a photo</a> &middot; <a href="/picotine/photo-to-knitting-chart/">Photo to knitting chart</a> &middot; <a href="/picotine/photo-to-perler-bead-pattern/">Photo to Perler bead pattern</a></p>
         <p><strong>Free seller guides:</strong> <a href="/puzzlecrate/book-bolt-alternative/">Book Bolt alternative (one-time)</a> · <a href="/puzzlecrate/kdp-margin-guide/">KDP margin &amp; gutter calculator</a> · <a href="/puzzlecrate/kdp-royalty-calculator/">KDP royalty calculator</a> · <a href="/puzzlecrate/kdp-spine-width-calculator/">KDP spine width calculator</a> · <a href="/puzzlecrate/how-to-make-a-sudoku-book-for-kdp/">Sudoku book guide</a> · <a href="/puzzlecrate/how-to-make-a-word-search-book-for-kdp/">Word search book guide</a> · <a href="/plannercrate/hyperlinked-planner-generator/">Hyperlinked planner generators compared</a> · <a href="/plannercrate/goodnotes-planner-size-guide/">GoodNotes planner size guide</a> · <a href="/plannercrate/how-to-make-a-hyperlinked-pdf-planner/">Hyperlinked planner how-to</a> · <a href="/plannercrate/remarkable-boox-planner-size-guide/">reMarkable &amp; BOOX size guide</a> · <a href="/plannercrate/etsy-listing-image-size-guide/">Etsy image checker</a> · <a href="/plannercrate/etsy-fee-calculator-digital-planners/">Etsy fee calculator</a></p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <h3 id="en-quick">At a glance: 10 tools, pick by problem</h3>
+    <h3 id="en-quick">At a glance: 11 tools, pick by problem</h3>
     <div class="tablewrap">
     <table class="qtable">
       <thead><tr><th scope="col">Tool</th><th scope="col">The problem it answers</th><th scope="col">Try it</th></tr></thead>
       <tbody>
+        <tr><th scope="row"><a href="#en-template-gauge">template-gauge</a> <span class="badge-new">New</span></th><td>“Is this Grok Bot template safe to add, or ready to share?”</td><td>Guided demo: <code>npm start</code>, choose 1 (<code>npm run demo</code>)</td></tr>
         <tr><th scope="row"><a href="#en-call-gauge">call-gauge</a> <span class="badge-new">New</span></th><td>“Does my Grok API code still work, and does it cost what I think?”</td><td>Guided demo: <code>npm start</code>, choose 1 (<code>npm run demo</code>)</td></tr>
         <tr><th scope="row"><a href="#en-pool-gauge">pool-gauge</a> <span class="badge-new">New</span></th><td>“Where did my Grok Build tokens go?”</td><td>Guided demo: <code>npm start</code>, choose the demo (<code>npm run demo</code>)</td></tr>
         <tr><th scope="row"><a href="#en-ext-gauge">ext-gauge</a> <span class="badge-new">New</span></th><td>“What can my installed editor and browser extensions do, and did any of them change since last time?”</td><td>Open <code>ext-gauge.html</code>, press “▶ Try sample” (nothing to install)</td></tr>
@@ -558,7 +575,25 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 40px}
       </tbody>
     </table>
     </div>
-    <p class="note">All ten are free, MIT licensed and need no account or API key (call-gauge has an optional live check that uses your own xAI key). done-gauge, trust-gate and paste-safe were published on 2026-12-12; pool-gauge and ext-gauge were published on 2026-12-13, and trust-gate and offline-proof were updated to v0.2.0 the same day; call-gauge was published on 2026-12-15. All of them have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
+    <p class="note">All eleven are free, MIT licensed and need no account or API key (call-gauge has an optional live check that uses your own xAI key). done-gauge, trust-gate and paste-safe were published on 2026-12-12; pool-gauge and ext-gauge were published on 2026-12-13, and trust-gate and offline-proof were updated to v0.2.0 the same day; call-gauge was published on 2026-12-15, and template-gauge on 2026-12-16 (it also has an optional paid Pro edition). All of them have been used only in our own tests so far. Each section below lists what was verified and what was not.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h3 id="en-template-gauge">template-gauge: is this Grok Bot template safe to add, or ready to share? <span class="badge-new">New</span></h3>
+    <p><strong>What it does:</strong> a Grok Bot template bundles instructions, memories, skills (step-by-step guides the Bot follows), routines (scheduled runs) and plugins (connected apps). template-gauge reads one template line by line and points out steps that send, post, buy, pay or delete without asking first, instructions that turn approvals off, hidden text (invisible tag characters are decoded so you can read the hidden message, plus zero-width and text-direction characters and HTML comments), secret-looking keys and passwords (always masked), requests to paste keys into chat, links that send data to an outside address, download-and-run commands, empty skills and plugins that can act with no ask-first rule. Each finding says why, what to do and which public page it is based on. It is rule-based and offline.</p>
+    <p><strong>Who it is for:</strong> anyone about to add someone else's template, authors about to share or sell their own, and teams that keep templates in a repository.</p>
+    <p><strong>Two ways to use it:</strong> beginners use the guided mode (<code>npm start</code>: demo, check a file, or paste text); developers use <code>npx --yes github:proofgauge/template-gauge my-template.json</code>, the GitHub Action (pull-request annotations), JSON, Markdown or SARIF output and exit codes.</p>
+    <p><strong>Quick start (3 steps):</strong></p>
+    <ol>
+      <li>Install Node.js 20 or newer.</li>
+      <li>On the project page press the green “Code” button, choose “Download ZIP”, and unzip it.</li>
+      <li>In a terminal in that folder run <code>npm start</code> (no <code>npm install</code> needed) and choose 1 for the demo.</li>
+    </ol>
+    <p><strong>Verified results (our own tests, 2026-12-16):</strong> 32 tests pass in CI on Ubuntu and Windows with Node.js 20, 22 and 24 and on macOS with Node.js 20, 22 and 24, and the job that runs the repository as a GitHub Action passes. To cut false alarms, the rules were run on about 60 real <code>SKILL.md</code> files and fixed where they misfired.</p>
+    <p><strong>Known limits:</strong> it reads text with fixed rules, so it can miss problems or flag things that are fine; a PASS is not proof of safety. It has not yet been tried on a template exported from the Grok Bot app by someone else. Only we have used it so far. Batch checks of a whole folder and HTML reports are in the optional <a href="https://buy.polar.sh/polar_cl_YVGU1TXAmXYL6Y3dtmrQr3BcoTuFj4BIP2eD10mAlEi">Pro edition ($15, one-time)</a>.</p>
+    <p>
+      <a class="btn" href="https://github.com/proofgauge/template-gauge">Project page</a>
+      &nbsp; <a href="https://github.com/proofgauge/template-gauge/blob/main/docs/rules.md">Rules and sources</a>
+      &nbsp; <a href="https://github.com/proofgauge/template-gauge/actions">CI runs</a>
+    </p>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
     <h3 id="en-call-gauge">call-gauge: does your Grok API code still work, and what will it cost? <span class="badge-new">New</span></h3>
     <p><strong>What it does:</strong> the xAI API keeps changing: models are retired, parameters stop being accepted, Live Search was removed. call-gauge reads your project and finds the xAI API calls that quietly changed under you: retired Grok model names that still answer but are served by a different model at a different price, Live Search (<code>search_parameters</code>, which now fails), parameters Grok rejects with HTTP 400, server-side web and X search with no <code>max_turns</code> cap on the agent loop (the loop xAI runs on its side, billing every tool call), and xAI API keys written into code. Each finding says why, how to fix it, and links to the xAI page it is based on. It only reads files; an optional <code>--live</code> check compares the model IDs in your code with the list your own key can use today.</p>
