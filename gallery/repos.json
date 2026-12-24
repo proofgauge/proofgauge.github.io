@@ -1,8 +1,8 @@
 {
  "organization": "proofgauge",
  "org_url": "https://github.com/proofgauge",
- "public_repo_count": 100,
- "project_count": 99,
+ "public_repo_count": 105,
+ "project_count": 104,
  "note": "public_repo_count includes the .github organization profile repository; project_count is the number of project repositories shown.",
  "categories": [
   {
@@ -44,6 +44,11 @@
    "key": "ai",
    "label": "AI & Developer Tools",
    "count": 11
+  },
+  {
+   "key": "ml",
+   "label": "AI, ML & Neuroscience",
+   "count": 5
   },
   {
    "key": "publishing",
@@ -1397,6 +1402,86 @@
    "stars": 0,
    "updated_at": "2026-12-21T03:49:41Z",
    "thumbnails": []
+  },
+  {
+   "name": "attnlab",
+   "category": "ml",
+   "category_label": "AI, ML & Neuroscience",
+   "group": "AI, Machine Learning & Computational Neuroscience",
+   "description": "Transformer attention research simulator: scaled dot-product attention, rotary position embeddings (RoPE), KV-cache (MHA, GQA, MQA) and FlashAttention tiling, on CPU.",
+   "github_description": "CPU-only Transformer self-attention, RoPE, KV-cache and FlashAttention tiling research simulator.",
+   "url": "https://github.com/proofgauge/attnlab",
+   "homepage": "https://github.com/proofgauge/attnlab",
+   "language": "Python",
+   "stars": 0,
+   "updated_at": "2026-12-24T23:38:03Z",
+   "thumbnails": [
+    "https://raw.githubusercontent.com/proofgauge/attnlab/main/docs/proof-sheet.png"
+   ]
+  },
+  {
+   "name": "diffuselab",
+   "category": "ml",
+   "category_label": "AI, ML & Neuroscience",
+   "group": "AI, Machine Learning & Computational Neuroscience",
+   "description": "Generative diffusion and flow models on 2D distributions: DDPM, DDIM, Flow Matching, Rectified Flow and classifier-free guidance, with exact analytic scores.",
+   "github_description": "CPU-only 2D generative diffusion & flow-matching simulator: DDPM, DDIM, Flow Matching, Rectified Flow and Classifier-Free Guidance with exact analytic scores.",
+   "url": "https://github.com/proofgauge/diffuselab",
+   "homepage": "https://proofgauge.github.io",
+   "language": "Python",
+   "stars": 0,
+   "updated_at": "2026-12-24T23:38:04Z",
+   "thumbnails": [
+    "https://raw.githubusercontent.com/proofgauge/diffuselab/main/docs/proof-sheet.png"
+   ]
+  },
+  {
+   "name": "nanogptcpu",
+   "category": "ml",
+   "category_label": "AI, ML & Neuroscience",
+   "group": "AI, Machine Learning & Computational Neuroscience",
+   "description": "Character-level mini-GPT trained from scratch in pure Python and NumPy on CPU, with analytic backpropagation, AdamW and cosine learning-rate decay.",
+   "github_description": "Pure-NumPy character-level GPT (mini Transformer LM) trained from scratch on CPU",
+   "url": "https://github.com/proofgauge/nanogptcpu",
+   "homepage": null,
+   "language": "Python",
+   "stars": 0,
+   "updated_at": "2026-12-24T23:38:05Z",
+   "thumbnails": [
+    "https://raw.githubusercontent.com/proofgauge/nanogptcpu/main/docs/proof-sheet.png"
+   ]
+  },
+  {
+   "name": "rewardlab",
+   "category": "ml",
+   "category_label": "AI, ML & Neuroscience",
+   "group": "AI, Machine Learning & Computational Neuroscience",
+   "description": "Reinforcement-learning laboratory: verifiable rewards (RLVR), proxy misspecification and Goodhart's law, KL-regularized policies, model collapse and self-play co-evolution.",
+   "github_description": "AI alignment laboratory: RLVR self-improvement vs. proxy misspecification, Goodhart over-optimization, KL-regularized policies, model collapse and self-play co-evolution (CPU, NumPy).",
+   "url": "https://github.com/proofgauge/rewardlab",
+   "homepage": "https://github.com/proofgauge/rewardlab",
+   "language": "Python",
+   "stars": 0,
+   "updated_at": "2026-12-24T23:38:06Z",
+   "thumbnails": [
+    "https://raw.githubusercontent.com/proofgauge/rewardlab/main/docs/proof-sheet.png"
+   ]
+  },
+  {
+   "name": "mindfork",
+   "category": "ml",
+   "category_label": "AI, ML & Neuroscience",
+   "group": "AI, Machine Learning & Computational Neuroscience",
+   "description": "Computational neuroscience and dynamical systems: twin attractor networks and bifurcation, global workspace ignition, and integrated information (Phi).",
+   "github_description": "CPU-only computational neuroscience and dynamical systems simulator: attractor bifurcation, global workspace ignition and integrated information (Phi).",
+   "url": "https://github.com/proofgauge/mindfork",
+   "homepage": "https://proofgauge.github.io/gallery/",
+   "language": "Python",
+   "stars": 0,
+   "updated_at": "2026-12-24T23:38:06Z",
+   "thumbnails": [
+    "https://raw.githubusercontent.com/proofgauge/mindfork/main/docs/proof-sheet.png"
+   ]
   },
   {
    "name": "puzzlecrate",
