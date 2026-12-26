@@ -74,6 +74,14 @@ kbd,.erase{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:
 .results label{cursor:pointer;display:flex;align-items:center;gap:8px}
 #evidence{accent-color:var(--cyan2);width:17px;height:17px;margin:0}
 .link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:4px;color:var(--cyan2)}
+#share{display:inline-flex;gap:8px;align-items:center;min-height:38px;padding:6px 10px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line2);color:var(--cyan2)}
+#share:hover{border-color:var(--cyan2)}
+#share:is(:disabled,[aria-busy=true]){color:var(--dim);cursor:wait}
+#shareStatus{color:var(--muted);font-size:14px}
+#shareStatus:not(:empty){margin-bottom:12px}
+#shareUrl{display:block;width:100%;padding:10px;border-radius:8px;border:1px solid var(--line2);margin:0 0 14px;
+  color:var(--text);background:var(--card);font-family:var(--mono);font-size:16px}
 #hint{margin:0 0 18px;padding:10px 14px;border-left:2px solid var(--cyan2);color:var(--muted);font-size:14px;background:var(--card)}
 main.wrap{padding-bottom:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
@@ -141,10 +149,17 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
   .feature{margin-top:16px;max-width:none;padding:12px 16px;font-size:16px;gap:2px 8px}
   .feature small,.feature .mini,kbd{display:none}
   .list .card{flex-direction:column}.list .proof{width:auto;border-top:1px solid var(--line);border-left:none}
-  .results{gap:6px 12px;padding:12px 0}
-  .count{font-size:13px}.results label{min-height:36px}.results{gap:2px 10px}
+  .results{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 0}
+  .count{font-size:13px}.results label,#reset{min-height:40px}
+  #reset{justify-self:end}
+  #share{grid-area:1/2;min-height:40px;justify-self:end}
   .searchrow{grid-template-columns:minmax(0,1fr) auto;gap:8px}
   .search{grid-column:1/-1}#cat{grid-column:1/-1}select{padding-right:8px}
+}
+@media (max-width:370px){
+  #share{gap:5px;padding:6px;font-size:13px}
+  #share svg{display:none}
+  .count{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -197,7 +212,13 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
       <span class="count" id="count" role="status"></span>
       <label><input type="checkbox" id="evidence">With test links</label>
       <button class="link" id="reset" type="button" hidden>Reset filters</button>
+      <button id="share" type="button" title="Includes your search terms, filters and display mode">
+        <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg>
+        Copy search link
+      </button>
     </div>
+    <div id="shareStatus" role="status"></div>
+    <input id="shareUrl" hidden readonly aria-label="Search link" aria-describedby="shareStatus">
     <p id="hint" hidden>Selected projects only. Check each run’s branch and commit on GitHub. Follow the README before running commands in a POSIX shell.</p>
   </section>
 <!-- generated:catalog -->
@@ -330,6 +351,7 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
   const checks = new Map(Object.entries(JSON.parse($("#checks").textContent)));
   const q = $("#q"), cat = $("#cat"), lang = $("#lang"), evidence = $("#evidence");
   const grid = $("#grid");
+  const share = $("#share"), shareStatus = $("#shareStatus"), shareUrl = $("#shareUrl");
   const norm = s => s.normalize("NFKC").toLowerCase();
   const items = repos.map(repo => {
     const check = checks.get(repo.name);
@@ -417,6 +439,20 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
     return box;
   }
 
+  function discardPreview(view, releaseAll) {
+    if (!view?.thumb) return;
+    // Stop a failed request from starting another download after a filter change.
+    const img = view.thumb.querySelector("img");
+    // Cache completed images and final fallbacks across edits in grid mode.
+    if (!releaseAll && (!img || img.classList.contains("loaded"))) return;
+    if (img) {
+      img.onerror = img.onload = null;
+      img.removeAttribute("src");
+    }
+    view.thumb.remove();
+    view.thumb = null;
+  }
+
   function makeCard({repo, check}) {
     const card = document.createElement("article");
     card.className = "card";
@@ -434,7 +470,8 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
       link(links, repo.url + "/tree/main/" + check.suite, "Test files", repo.name);
       link(links, repo.url + "/actions/workflows/" + check.workflow, "CI history", repo.name);
       const details = add(proof, "details");
-      add(details, "summary", "", "Run locally");
+      const summary = add(details, "summary", "", "Run locally");
+      summary.setAttribute("aria-label", "Run locally for " + repo.name);
       add(details, "p", "", check.focus);
       add(details, "code", "", check.command);
     }
@@ -442,24 +479,55 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
   }
 
   let textOnly = false;
+  let composing = false;
+  let editing = false;
+  let shareRevision = 0;
+
+  function clearShare() {
+    shareRevision++;
+    shareUrl.value = "";
+    shareUrl.hidden = true;
+    shareStatus.textContent = "";
+    share.removeAttribute("aria-busy");
+    share.disabled = composing;
+  }
+
   function render() {
+    clearShare();
     const terms = [...new Set(norm(q.value).split(/\s+/).filter(Boolean))];
-    const results = document.createDocumentFragment();
+    const key = terms.join(" ");
+    const visible = [];
     for (const item of items) {
       const r = item.repo;
-      if (cat.value !== "all" && r.category !== cat.value) continue;
-      if (lang.value !== "all" && r.language !== lang.value) continue;
-      if (evidence.checked && !item.check) continue;
-      if (!terms.every(t => item.search.includes(t))) continue;
+      const match = (cat.value === "all" || r.category === cat.value)
+        && (lang.value === "all" || r.language === lang.value)
+        && (!evidence.checked || item.check)
+        && terms.every(t => item.search.includes(t));
+      if (textOnly || !match) discardPreview(item.view, textOnly);
+      if (!match) {
+        item.view?.card.remove();
+        continue;
+      }
       const view = item.view ||= makeCard(item);
-      if (textOnly) view.thumb?.remove();
-      else if (!view.thumb?.parentElement) view.project.prepend(view.thumb ||= preview(r));
-      highlight(view.heading, r.name, terms);
-      highlight(view.desc, item.description, terms);
-      results.append(view.card);
+      if (!textOnly && !view.thumb) {
+        view.thumb = preview(r);
+        view.project.prepend(view.thumb);
+      }
+      if (view.key !== key) {
+        highlight(view.heading, r.name, terms);
+        highlight(view.desc, item.description, terms);
+        view.key = key;
+      }
+      visible.push(view.card);
     }
     grid.classList.toggle("list", textOnly);
-    grid.replaceChildren(results);
+    // Existing matches are already in catalogue order. Leave them connected so
+    // open details, keyboard focus and pending lazy images survive a refresh.
+    let cursor = grid.firstElementChild;
+    for (const card of visible) {
+      if (card === cursor) cursor = cursor.nextElementSibling;
+      else grid.insertBefore(card, cursor);
+    }
     const n = grid.childElementCount;
     $("#count").textContent = n + " of " + repos.length + " projects";
     $("#empty").hidden = n !== 0;
@@ -472,38 +540,53 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
   }
 
   function readLocation() {
+    composing = editing = false;
     const params = new URLSearchParams(location.hash.slice(1));
     for (const select of [cat, lang]) {
       select.value = params.get(select.id);
       if (select.selectedIndex < 0) select.value = "all";
     }
-    q.value = (params.get("q") || "").slice(0, q.maxLength);
+    // Reading a shared URL must not split a surrogate pair at maxlength.
+    q.value = (params.get("q") || "").slice(0, q.maxLength).replace(/[\uD800-\uDBFF]$/, "");
     textOnly = params.get("view") === "list";
     evidence.checked = params.get("evidence") === "1";
     render();
   }
 
-  function apply(replace = false) {
-    render();
-    const url = new URL(location.href);
+  function filterHash() {
     const params = new URLSearchParams();
     if (cat.value !== "all") params.set("cat", cat.value);
     if (lang.value !== "all") params.set("lang", lang.value);
     if (q.value.trim()) params.set("q", q.value.trim());
     if (evidence.checked) params.set("evidence", "1");
     if (textOnly) params.set("view", "list");
-    url.hash = params.toString();
+    return params.toString();
+  }
+
+  function apply(typing = false) {
+    render();
+    const url = new URL(location.href);
+    url.hash = filterHash();
+    const replace = typing && editing;
+    if (!typing) editing = false;
     if (url.href === location.href) return;
     try {
       if (replace) history.replaceState(null, "", url);
       else history.pushState(null, "", url);
+      editing = typing;
     } catch {
       // Restricted local files can still be filtered without updating history.
     }
   }
 
   for (const control of [cat, lang, evidence]) control.onchange = () => apply();
-  q.oninput = () => apply(true);
+  // Keep a single Back step per edit and wait for the IME to commit.
+  q.oncompositionstart = () => { composing = true; clearShare(); };
+  q.oncompositionend = () => { composing = false; apply(true); };
+  q.oninput = event => {
+    if (!composing && !event.isComposing) apply(true);
+  };
+  q.onblur = () => { editing = false; };
   $("#cards").onclick = () => { textOnly = false; apply(); };
   $("#list").onclick = () => { textOnly = true; apply(); };
   $("#reset").onclick = $("#empty button").onclick = () => {
@@ -513,7 +596,7 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
     apply();
     q.focus();
   };
-  $(".erase").onclick = () => { q.value = ""; apply(true); q.focus(); };
+  $(".erase").onclick = () => { q.value = ""; apply(); q.focus(); };
   $("#featured").onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -524,8 +607,37 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
     q.focus({preventScroll:true});
     $(".controls").scrollIntoView();
   };
+  share.onclick = async () => {
+    if (share.hasAttribute("aria-busy")) return;
+    // Never include a local filename, an inbound tracking query, or other fragments.
+    const url = new URL($('link[rel="canonical"]').href);
+    url.hash = filterHash();
+    clearShare();
+    const revision = shareRevision;
+    share.setAttribute("aria-busy", "true");
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (revision === shareRevision) shareStatus.textContent = "Search link copied.";
+    } catch {
+      if (revision !== shareRevision) return;
+      shareStatus.textContent = "Copy this link manually. It includes your search terms and filters.";
+      shareUrl.hidden = false;
+      shareUrl.value = url.href;
+      shareUrl.focus();
+      shareUrl.select();
+    } finally {
+      if (revision === shareRevision) share.removeAttribute("aria-busy");
+    }
+  };
+
   document.addEventListener("keydown", event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing || composing) return;
+    if (event.key === "Enter" && event.target === q) editing = false;
+    if (event.key === "Escape" && event.target === shareUrl) {
+      clearShare();
+      share.focus();
+      return;
+    }
     if (event.key === "/" && event.target !== q && event.target.tagName !== "SELECT") {
       event.preventDefault();
       q.focus();
@@ -537,6 +649,7 @@ noscript li{padding:8px 0;overflow-wrap:anywhere}
     }
   });
   window.addEventListener("hashchange", readLocation);
+  window.addEventListener("pageshow", event => { if (event.persisted) readLocation(); });
   readLocation();
   $("#featured").hidden = $(".controls").hidden = false;
 })();
