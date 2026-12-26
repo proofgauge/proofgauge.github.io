@@ -1,0 +1,50 @@
+{
+  "grok-receipts": {
+    "suite": "tests", "workflow": "test.yml",
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "focus": "Citation matching and reproducible source receipts",
+    "terms": "引用 出典 数値 照合"
+  },
+  "pool-gauge": {
+    "suite": "test", "workflow": "ci.yml",
+    "command": "npm ci && npm test",
+    "focus": "Usage counters and restart estimates on synthetic sessions",
+    "terms": "トークン 消費量 料金 節約"
+  },
+  "done-gauge": {
+    "suite": "test", "workflow": "ci.yml",
+    "command": "npm ci && npm test",
+    "focus": "Test claims compared with recorded command results",
+    "terms": "完了 テスト 検証 実行 ログ"
+  },
+  "xai-docs-watch": {
+    "suite": "tests", "workflow": "test.yml",
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "focus": "Document snapshots and changes between versions",
+    "terms": "ドキュメント 料金 差分 監視"
+  },
+  "call-gauge": {
+    "suite": "test", "workflow": "ci.yml",
+    "command": "npm test",
+    "focus": "API usage checks against sample projects",
+    "terms": "コード 料金 互換性 見積"
+  },
+  "kami-excel": {
+    "suite": "tests", "workflow": "ci.yml",
+    "command": "python -m pip install -e '.[test]' && python -m pytest -q",
+    "focus": "Spreadsheet structure and data preservation",
+    "terms": "神エクセル 神Excel 表計算 結合セル"
+  },
+  "toban": {
+    "suite": "tests", "workflow": "ci.yml",
+    "command": "npm test",
+    "focus": "Duty assignments, rules and exported schedules",
+    "terms": "当番 役員 シフト 当番表"
+  },
+  "meisai-note": {
+    "suite": "tests", "workflow": "ci.yml",
+    "command": "npm test",
+    "focus": "Local statement imports and ledger exports",
+    "terms": "家計簿 仕訳 レシート 取り込み"
+  }
+}
